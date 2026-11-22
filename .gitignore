@@ -1,0 +1,25 @@
+# Python derleme çıktıları
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test / araç önbellekleri
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Çeviri derleme çıktıları: kaynak .po/.pot dosyaları izlenir,
+# `make -C po` ile üretilen ikilikler izlenmez (bkz. yollar.py: po/yerel
+# varsa oradan, yoksa sistem yolundan okunur)
+po/yerel/
+*.mo
+
+# Yerel ortamlar ve düzenleyici dosyaları
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+.DS_Store

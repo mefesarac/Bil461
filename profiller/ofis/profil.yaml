@@ -1,0 +1,32 @@
+kimlik: ofis
+ad: Ofis / Büro
+aciklama: Belediye ve bakanlık ofisleri için ofis yazılımları, yazıcı/tarayıcı ve e-imza
+surum: 1
+pardus: ">=23.0"
+depo_bilesenleri: [main, contrib]
+
+paketler:
+  zorunlu:
+    - libreoffice
+    - libreoffice-l10n-tr
+    - hunspell-tr
+    - fonts-crosextra-carlito
+    - fonts-crosextra-caladea
+    - thunderbird
+    - cups
+    - simple-scan
+    - remmina
+  istege_bagli:
+    yazici_hp:
+      aciklama: HP yazıcı ve tarayıcı desteği
+      paketler: [hplip]
+    adliye:
+      aciklama: UYAP Editör (kapalı lisanslı)
+      paketler: [uyapeditor]
+    mali:
+      aciklama: e-Beyanname (kapalı lisanslı)
+      paketler: [ebyn]
+
+betikler:
+  sonra:
+    - betikler/10-varsayilan-uygulamalar.sh

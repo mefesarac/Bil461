@@ -1,0 +1,584 @@
+# Pardus Ortam Kurucu - English.
+# Mehmet Efe Saraç, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pardus-ortam-kurucu\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-22 11:26+0300\n"
+"PO-Revision-Date: 2026-11-22 11:23\n"
+"Last-Translator: Mehmet Efe Saraç\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: pardus_ortam_kurucu/cekirdek/modeller.py:189
+msgid "Depo bileşeni açılıyor"
+msgstr "Enabling repository component"
+
+#: pardus_ortam_kurucu/cekirdek/modeller.py:194
+#: pardus_ortam_kurucu/cekirdek/modeller.py:212
+msgid "Betik"
+msgstr "Script"
+
+#: pardus_ortam_kurucu/cekirdek/modeller.py:201
+msgid "Paketler kuruluyor"
+msgstr "Installing packages"
+
+#: pardus_ortam_kurucu/cekirdek/modeller.py:207
+msgid "Dosya"
+msgstr "File"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:124
+#, python-brace-format
+msgid "Betik bulunamadı: {0}"
+msgstr "Script not found: {0}"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:127
+#, python-brace-format
+msgid "Kaynak dosya bulunamadı: {0}"
+msgstr "Source file not found: {0}"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:130
+msgid "Bu profil sistem dizini dışından okundu; içeriğini kurulumdan önce denetleyin."
+msgstr "This profile was read from outside the system directory; review its contents before installing."
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:200
+msgid "İşletim sistemi"
+msgstr "Operating system"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:203
+#, python-brace-format
+msgid "Pardus {0}"
+msgstr "Pardus {0}"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:205
+#, python-brace-format
+msgid "Pardus dışı bir sistem ({0}); kurulum denenmemiş olabilir"
+msgstr "A non-Pardus system ({0}); the installation may be untested here"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:206
+msgid "bilinmiyor"
+msgstr "unknown"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:217
+msgid "Depo erişimi"
+msgstr "Repository access"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:221
+msgid "Paket deposuna ulaşılamıyor; ağ bağlantınızı denetleyin"
+msgstr "The package repository is unreachable; check your network connection"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:233
+msgid "Boş disk alanı"
+msgstr "Free disk space"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:235
+#, python-brace-format
+msgid "{0} MB boş"
+msgstr "{0} MB free"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:244
+msgid "Paket yöneticisi"
+msgstr "Package manager"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:246
+msgid "Başka bir paket işlemi sürüyor; bitmesini bekleyin"
+msgstr "Another package operation is running; wait for it to finish"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:255
+msgid "Paketlerin depoda bulunması"
+msgstr "Packages present in the repository"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:258
+#, python-brace-format
+msgid "Depoda bulunamayan paketler: {0}"
+msgstr "Packages not found in the repository: {0}"
+
+#: pardus_ortam_kurucu/cli.py:59
+msgid "Hiç profil bulunamadı."
+msgstr "No profiles found."
+
+#: pardus_ortam_kurucu/cli.py:67
+#, python-brace-format
+msgid "UYARI: {0} okunamadı: {1}"
+msgstr "WARNING: could not read {0}: {1}"
+
+#: pardus_ortam_kurucu/cli.py:80
+msgid "DENEME KİPİ: sistemde hiçbir değişiklik yapılmayacak."
+msgstr "DRY RUN: nothing on the system will be changed."
+
+#: pardus_ortam_kurucu/cli.py:84 pardus_ortam_kurucu/arayuz/onizleme.py:106
+#, python-brace-format
+msgid "Kurulacak paketler ({0})"
+msgstr "Packages to install ({0})"
+
+#: pardus_ortam_kurucu/cli.py:88 pardus_ortam_kurucu/arayuz/onizleme.py:114
+msgid "kapalı lisans"
+msgstr "proprietary licence"
+
+#: pardus_ortam_kurucu/cli.py:90 pardus_ortam_kurucu/arayuz/onizleme.py:116
+#, python-brace-format
+msgid "grup: {0}"
+msgstr "group: {0}"
+
+#: pardus_ortam_kurucu/cli.py:94
+msgid "  (yok)"
+msgstr "  (none)"
+
+#: pardus_ortam_kurucu/cli.py:99 pardus_ortam_kurucu/arayuz/onizleme.py:132
+#, python-brace-format
+msgid "Zaten kurulu ({0})"
+msgstr "Already installed ({0})"
+
+#: pardus_ortam_kurucu/cli.py:105 pardus_ortam_kurucu/arayuz/onizleme.py:141
+#, python-brace-format
+msgid "Depoda bulunamayan ({0})"
+msgstr "Not found in the repository ({0})"
+
+#: pardus_ortam_kurucu/cli.py:110 pardus_ortam_kurucu/arayuz/onizleme.py:189
+msgid "Açılacak depo bileşenleri"
+msgstr "Repository components to enable"
+
+#: pardus_ortam_kurucu/cli.py:116
+#, python-brace-format
+msgid "Değişecek dosyalar ({0})"
+msgstr "Files to be changed ({0})"
+
+#: pardus_ortam_kurucu/cli.py:118
+msgid " (eski hali yedeklenecek)"
+msgstr " (the existing file will be backed up)"
+
+#: pardus_ortam_kurucu/cli.py:123 pardus_ortam_kurucu/arayuz/onizleme.py:222
+#, python-brace-format
+msgid "Çalışacak betikler ({0})"
+msgstr "Scripts to run ({0})"
+
+#: pardus_ortam_kurucu/cli.py:125
+msgid "önce"
+msgstr "before"
+
+#: pardus_ortam_kurucu/cli.py:125
+msgid "sonra"
+msgstr "after"
+
+#: pardus_ortam_kurucu/cli.py:129 pardus_ortam_kurucu/arayuz/onizleme.py:91
+msgid "Ön koşullar"
+msgstr "Preconditions"
+
+#: pardus_ortam_kurucu/cli.py:138
+msgid "UYARI: "
+msgstr "WARNING: "
+
+#: pardus_ortam_kurucu/cli.py:145
+msgid "Kurulum başlıyor…"
+msgstr "Starting installation…"
+
+#: pardus_ortam_kurucu/cli.py:160 pardus_ortam_kurucu/cli.py:162
+#: pardus_ortam_kurucu/cli.py:285 pardus_ortam_kurucu/arayuz/ilerleme.py:109
+msgid "HATA: "
+msgstr "ERROR: "
+
+#: pardus_ortam_kurucu/cli.py:174 pardus_ortam_kurucu/arayuz/pencere.py:103
+msgid "Özet"
+msgstr "Summary"
+
+#: pardus_ortam_kurucu/cli.py:180
+#, python-brace-format
+msgid "Başarılı: {0}   Atlanan: {1}   Başarısız: {2}"
+msgstr "Succeeded: {0}   Skipped: {1}   Failed: {2}"
+
+#: pardus_ortam_kurucu/cli.py:185 pardus_ortam_kurucu/arayuz/ozet.py:79
+#, python-brace-format
+msgid "Günlük: {0}"
+msgstr "Log: {0}"
+
+#: pardus_ortam_kurucu/cli.py:189
+msgid "NOT: yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; sistemde değişiklik yapılmadı."
+msgstr "NOTE: the privileged helper is not installed, so this was a simulation; the system was not changed."
+
+#: pardus_ortam_kurucu/cli.py:195
+msgid "Hata: "
+msgstr "Error: "
+
+#: pardus_ortam_kurucu/cli.py:202
+msgid "Kuruluma devam edilsin mi? [e/H] "
+msgstr "Continue with the installation? [y/N] "
+
+#: pardus_ortam_kurucu/cli.py:217
+msgid "Kullanım alanına göre paket ve yapılandırma kurulumu."
+msgstr "Installs packages and configuration for a chosen use case."
+
+#: pardus_ortam_kurucu/cli.py:220
+msgid "tanımlı profilleri listeler"
+msgstr "list the available profiles"
+
+#: pardus_ortam_kurucu/cli.py:223 pardus_ortam_kurucu/cli.py:230
+msgid "KİMLİK"
+msgstr "ID"
+
+#: pardus_ortam_kurucu/cli.py:223
+msgid "kurulacak profilin kimliği"
+msgstr "id of the profile to install"
+
+#: pardus_ortam_kurucu/cli.py:231
+msgid "isteğe bağlı paket grubunu seçer (birden fazla kez verilebilir)"
+msgstr "select an optional package group (may be given more than once)"
+
+#: pardus_ortam_kurucu/cli.py:237
+msgid "hiçbir şey kurmadan ne yapılacağını gösterir"
+msgstr "show what would be done without installing anything"
+
+#: pardus_ortam_kurucu/cli.py:240
+msgid "onay sormaz"
+msgstr "do not ask for confirmation"
+
+#: pardus_ortam_kurucu/cli.py:245
+msgid "yalnızca planı yazar, kurulum başlatmaz"
+msgstr "print the plan only, do not start the installation"
+
+#: pardus_ortam_kurucu/cli.py:248
+msgid "KOD"
+msgstr "CODE"
+
+#: pardus_ortam_kurucu/cli.py:248 pardus_ortam_kurucu/arayuz/uygulama.py:33
+msgid "arayüz dilini zorlar (tr, en)"
+msgstr "force the interface language (tr, en)"
+
+#: pardus_ortam_kurucu/cli.py:253 pardus_ortam_kurucu/arayuz/uygulama.py:37
+msgid "yetkili yardımcı yerine benzetimi kullanır (geliştirme)"
+msgstr "use the simulation instead of the privileged helper (development)"
+
+#: pardus_ortam_kurucu/cli.py:293
+#, python-brace-format
+msgid "HATA: profilde böyle bir grup yok: {0}"
+msgstr "ERROR: no such group in the profile: {0}"
+
+#: pardus_ortam_kurucu/cli.py:308
+msgid "Kurulum başlatılamıyor: "
+msgstr "Cannot start the installation: "
+
+#: pardus_ortam_kurucu/cli.py:315 pardus_ortam_kurucu/arayuz/onizleme.py:280
+msgid "Yapılacak bir şey yok; profil bu makinede zaten uygulanmış."
+msgstr "Nothing to do; this profile has already been applied on this machine."
+
+#: pardus_ortam_kurucu/cli.py:319
+msgid "İptal edildi; sistemde hiçbir değişiklik yapılmadı."
+msgstr "Cancelled; the system was not changed."
+
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:51
+msgid "Deneme kipi sürüyor…"
+msgstr "Dry run in progress…"
+
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:51 veri/arayuz/ana_pencere.ui:333
+msgid "Kurulum sürüyor…"
+msgstr "Installation in progress…"
+
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:54
+msgid "Ne yapılacağı hesaplanıyor…"
+msgstr "Working out what would be done…"
+
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:56 veri/arayuz/ana_pencere.ui:357
+msgid "Yetkilendirme bekleniyor…"
+msgstr "Waiting for authorisation…"
+
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:113
+msgid "Tamamlandı."
+msgstr "Finished."
+
+#: pardus_ortam_kurucu/arayuz/ogeler.py:27
+msgid "bekliyor"
+msgstr "waiting"
+
+#: pardus_ortam_kurucu/arayuz/ogeler.py:28
+msgid "çalışıyor"
+msgstr "running"
+
+#: pardus_ortam_kurucu/arayuz/ogeler.py:29
+msgid "başarılı"
+msgstr "succeeded"
+
+#: pardus_ortam_kurucu/arayuz/ogeler.py:30
+msgid "atlandı"
+msgstr "skipped"
+
+#: pardus_ortam_kurucu/arayuz/ogeler.py:31
+msgid "başarısız"
+msgstr "failed"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:96
+msgid "engelliyor"
+msgstr "blocking"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:96
+msgid "uyarı"
+msgstr "warning"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:107
+msgid "Kapalı lisanslı paketler ayrıca işaretlenir."
+msgstr "Packages under a proprietary licence are marked separately."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:126
+msgid "Kurulacak yeni paket yok."
+msgstr "No new packages to install."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:133
+msgid "Bu paketler atlanacak."
+msgstr "These packages will be skipped."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:142
+msgid "Bu paketler için gereken depo bileşeni kapalı olabilir."
+msgstr "The repository component these packages need may be disabled."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:146
+msgid "bulunamadı"
+msgstr "not found"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:155
+msgid "İsteğe bağlı paket grupları"
+msgstr "Optional package groups"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:156
+msgid "Gerekmiyorsa seçmeyin; seçim listeyi hemen güncelliyor."
+msgstr "Leave unchecked if not needed; the list updates immediately."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:190
+msgid "Profil bu bileşenlere ihtiyaç duyuyor; onaylarsanız açılacak."
+msgstr "The profile needs these components; they will be enabled if you confirm."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:202
+#, python-brace-format
+msgid "Değişecek yapılandırma dosyaları ({0})"
+msgstr "Configuration files to be changed ({0})"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:203
+msgid "Üzerine yazılan dosyaların eski hali yedeklenir."
+msgstr "Overwritten files are backed up first."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:209
+msgid "yedeklenecek"
+msgstr "will be backed up"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:209
+msgid "yeni dosya"
+msgstr "new file"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:214
+msgid "aynı, atlanacak"
+msgstr "identical, will be skipped"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:223
+msgid "Betikler sırayla çalışır; biri hata verirse kurulum durur."
+msgstr "Scripts run in order; if one fails the installation stops."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:227
+msgid "paket kurulumundan önce"
+msgstr "before package installation"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:229
+msgid "paket kurulumundan sonra"
+msgstr "after package installation"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:239
+#, python-brace-format
+msgid "Bu profil kapalı lisanslı paket içeriyor: {0}"
+msgstr "This profile contains packages under a proprietary licence: {0}"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:254
+#, python-brace-format
+msgid "{0} paket kurulacak"
+msgid_plural "{0} paket kurulacak"
+msgstr[0] "{0} package will be installed"
+msgstr[1] "{0} packages will be installed"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:259
+#, python-brace-format
+msgid "{0} dosya değişecek"
+msgid_plural "{0} dosya değişecek"
+msgstr[0] "{0} file will change"
+msgstr[1] "{0} files will change"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:266
+#, python-brace-format
+msgid "{0} betik çalışacak"
+msgid_plural "{0} betik çalışacak"
+msgstr[0] "{0} script will run"
+msgstr[1] "{0} scripts will run"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:275
+msgid "Ön koşullar sağlanmadığı için kurulum başlatılamıyor."
+msgstr "The installation cannot start because the preconditions are not met."
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:286
+msgid "Deneme kipinde çalıştır"
+msgstr "Run as a dry run"
+
+#: pardus_ortam_kurucu/arayuz/onizleme.py:286 veri/arayuz/ana_pencere.ui:301
+msgid "Onayla ve kur"
+msgstr "Confirm and install"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:43
+msgid "Kurulum iptal edildi"
+msgstr "Installation cancelled"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:46
+msgid "Deneme tamamlandı; sistemde hiçbir şey değişmedi"
+msgstr "Dry run finished; nothing on the system changed"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:50
+#, python-brace-format
+msgid "{0} hazır"
+msgstr "{0} is ready"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:54
+msgid "Kurulum tamamlanamadı"
+msgstr "The installation could not be completed"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:57
+#, python-brace-format
+msgid "Başarılı: {0}"
+msgstr "Succeeded: {0}"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:58
+#, python-brace-format
+msgid "Atlanan: {0}"
+msgstr "Skipped: {0}"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:59
+#, python-brace-format
+msgid "Başarısız: {0}"
+msgstr "Failed: {0}"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:63
+#, python-brace-format
+msgid "Hata: {0}"
+msgstr "Error: {0}"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:66
+msgid "Yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; sistemde değişiklik yapılmadı."
+msgstr "The privileged helper is not installed, so this was a simulation; the system was not changed."
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:79
+msgid "Sistem dili"
+msgstr "System language"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:82
+msgid "Dil"
+msgstr "Language"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:83
+msgid "Hakkında"
+msgstr "About"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:100 veri/arayuz/ana_pencere.ui:19
+msgid "Kullanım alanını seçin"
+msgstr "Choose the use case"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:101
+msgid "Kurulumdan önce gözden geçirin"
+msgstr "Review before installing"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:102
+msgid "Kurulum sürüyor"
+msgstr "Installation in progress"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:129
+msgid "Kurulum başlatılamıyor"
+msgstr "Cannot start the installation"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:158 veri/arayuz/ana_pencere.ui:18
+msgid "Pardus Ortam Kurucu"
+msgstr "Pardus Environment Installer"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:161
+msgid "Kullanım alanına göre tek tıkla bağımlılık ve yapılandırma kurulumu."
+msgstr "One-click dependency and configuration setup for a chosen use case."
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:175
+msgid "Dil değiştirildi"
+msgstr "Language changed"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:176
+msgid "Yeni dilin tüm arayüze uygulanması için uygulamayı yeniden açın."
+msgstr "Reopen the application for the new language to apply everywhere."
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:188
+msgid "Kurulum sürüyor. Pencereyi kapatmak istiyor musunuz?"
+msgstr "The installation is still running. Do you want to close the window?"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:191
+msgid "Yetkili yardımcı süreç çalışmaya devam eder; ilerlemeyi göremezsiniz."
+msgstr "The privileged helper keeps running; you will not see its progress."
+
+#: pardus_ortam_kurucu/arayuz/profil_listesi.py:58
+#, python-brace-format
+msgid ""
+"Hiç profil bulunamadı. Profiller şu dizinlerde aranıyor:\n"
+"{0}"
+msgstr ""
+"No profiles found. Profiles are looked for in these directories:\n"
+"{0}"
+
+#: pardus_ortam_kurucu/arayuz/profil_listesi.py:69
+msgid "Okunamayan profil dosyaları:\n"
+msgstr "Profile files that could not be read:\n"
+
+#: pardus_ortam_kurucu/arayuz/profil_listesi.py:78
+#, python-brace-format
+msgid "Profil dizini: {0}"
+msgstr "Profile directory: {0}"
+
+#: pardus_ortam_kurucu/arayuz/profil_listesi.py:91
+msgid "kapalı lisanslı paket içerir"
+msgstr "contains proprietary packages"
+
+#: pardus_ortam_kurucu/arayuz/profil_listesi.py:93
+msgid "sistem dışı profil"
+msgstr "profile from outside the system directory"
+
+#: veri/arayuz/ana_pencere.ui:24
+msgid "Geri"
+msgstr "Back"
+
+#: veri/arayuz/ana_pencere.ui:40
+msgid "Menü"
+msgstr "Menu"
+
+#: veri/arayuz/ana_pencere.ui:96
+msgid "Bu bilgisayarın hangi iş için hazırlanacağını seçin. Seçtiğinizde ne yapılacağı kurulumdan önce listelenir."
+msgstr "Choose the job this computer will be prepared for. What will be done is listed before anything is installed."
+
+#: veri/arayuz/ana_pencere.ui:155
+msgid "Yenile"
+msgstr "Refresh"
+
+#: veri/arayuz/ana_pencere.ui:266
+msgid "Deneme kipi (hiçbir şey kurulmaz)"
+msgstr "Dry run (nothing is installed)"
+
+#: veri/arayuz/ana_pencere.ui:267
+msgid "Adımlar yürütülmez; yalnızca ne yapılacağı gösterilir."
+msgstr "The steps are not executed; only what would be done is shown."
+
+#: veri/arayuz/ana_pencere.ui:290
+msgid "Vazgeç"
+msgstr "Cancel"
+
+#: veri/arayuz/ana_pencere.ui:384
+msgid "Ayrıntılı günlük"
+msgstr "Detailed log"
+
+#: veri/arayuz/ana_pencere.ui:516
+msgid "Günlüğü aç"
+msgstr "Open the log"
+
+#: veri/arayuz/ana_pencere.ui:526
+msgid "Profillere dön"
+msgstr "Back to profiles"
+
+#: veri/arayuz/ana_pencere.ui:536
+msgid "Kapat"
+msgstr "Close"

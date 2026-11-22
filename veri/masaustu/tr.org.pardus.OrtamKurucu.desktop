@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pardus Ortam Kurucu
+Name[en]=Pardus Environment Installer
+GenericName=Kullanım alanı kurulumu
+GenericName[en]=Use-case setup
+Comment=Bilgisayarı kullanım alanına göre tek tıkla hazırlayın
+Comment[en]=Prepare the computer for its use case in one click
+Exec=pardus-ortam-kurucu
+Icon=system-software-install
+Terminal=false
+Categories=System;Settings;PackageManager;
+Keywords=pardus;profil;kurulum;paket;hastane;ofis;tahta;
+StartupNotify=true
+X-GNOME-UsesNotifications=false

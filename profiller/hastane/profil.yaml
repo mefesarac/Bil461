@@ -1,0 +1,38 @@
+kimlik: hastane
+ad: Hastane / Sağlık Birimi
+aciklama: Poliklinik ve kayıt bilgisayarları için Java, e-imza ve kart okuyucu desteği
+surum: 1
+pardus: ">=23.0"
+depo_bilesenleri: [main, contrib, non-free]
+
+paketler:
+  zorunlu:
+    - openjdk-21-jre
+    - pcscd
+    - pcsc-tools
+    - libccid
+    - opensc
+    - cups
+    - printer-driver-all
+    - firefox-esr
+  istege_bagli:
+    eski_java:
+      aciklama: Eski HBYS istemcileri için Java 8
+      paketler: [oracle-java8-jre]
+    e_imza:
+      aciklama: e-İmza ve akıllı kart yönetimi (kapalı lisanslı)
+      paketler: [akia, arksigner-pub]
+      varsayilan: true
+    etiket_barkod:
+      aciklama: Numune / bileklik etiketi ve barkod araçları
+      paketler: [glabels, zint, zbar-tools]
+
+dosyalar:
+  - kaynak: dosyalar/firefox-kurum.json
+    hedef: /usr/lib/firefox-esr/distribution/policies.json
+
+betikler:
+  once:
+    - betikler/00-depo-kontrol.sh
+  sonra:
+    - betikler/10-pcscd-etkinlestir.sh

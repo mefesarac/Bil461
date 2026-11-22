@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Pardus Ortam Kurucu başlatıcısı.
+
+Komut satırı seçeneği verilirse (``--listele``, ``--profil`` …) komut
+satırı arayüzü, verilmezse grafik arayüz çalışır. Böylece tek bir komut
+hem masaüstü kısayolundan hem de terminalden kullanılabiliyor.
+"""
+
+import os
+import sys
+from pathlib import Path
+
+# Kaynak ağacından çalıştırıldığında paketi bulabilmek için
+_KOK = Path(__file__).resolve().parent.parent
+if (_KOK / "pardus_ortam_kurucu" / "__init__.py").is_file():
+    sys.path.insert(0, str(_KOK))
+
+#: Grafik arayüzü değil, komut satırını isteyen seçenekler
+CLI_SECENEKLERI = {
+    "--listele", "-l", "--profil", "-p", "--deneme", "-n", "--evet", "-y",
+    "--plan-goster", "--grup", "-g", "--surum", "-V", "--help", "-h",
+}
+
+
+def _cli_mi(argumanlar):
+    return any(
+        a in CLI_SECENEKLERI or a.split("=", 1)[0] in CLI_SECENEKLERI for a in argumanlar
+    )
+
+
+def main():
+    argumanlar = sys.argv[1:]
+    if _cli_mi(argumanlar):
+        from pardus_ortam_kurucu.cli import main as cli_main
+
+        return cli_main(argumanlar)
+
+    if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        print(
+            "Grafik ortam bulunamadı. Komut satırı için: "
+            "pardus-ortam-kurucu --listele",
+            file=sys.stderr,
+        )
+        return 1
+
+    from pardus_ortam_kurucu.arayuz import main as arayuz_main
+
+    return arayuz_main(argumanlar)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

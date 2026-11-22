@@ -1,0 +1,3 @@
+# Glade (GtkBuilder) dosyaları; translatable="yes" dizeleri buradan toplanır.
+veri/arayuz/ana_pencere.ui
+veri/arayuz/profil_dugmesi.ui
