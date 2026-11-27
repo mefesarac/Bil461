@@ -1,14 +1,15 @@
-# Pardus Ortam Kurucu — arayüz, komut satırı ve çeviri katmanı
+# Pardus Ortam Kurucu
 
-Bu dizin BİL 461 projesinin kod tarafını barındırıyor. Buradaki **arayüz
-(GTK/Glade), profil önizleme ve ilerleme ekranları, komut satırı arayüzü
-ve çeviri altyapısı** Mehmet Efe Saraç'ın sorumluluğundaki kalemlerdir
-(Aşama 1 raporu, bölüm 1 ve 6).
+Bu dizin BİL 461 İşletim Sistemleri projesinin kod tabanını barındırıyor:
 
-Diğer iki kalem başka üyelerde: profil biçimi/doğrulayıcı ve profil
-içerikleri **Merve**'de, `pkexec` ile çalışan yetkili yardımcı, günlük,
-yedekleme ve `.deb` paketleme **Mahmut**'ta. Bu iki parça henüz yokken de
-arayüz çalışsın diye aralarına net sözleşmeler konuldu (aşağıda).
+- **Mehmet Efe Saraç:** GTK 3 / Glade arayüzü, profil önizleme ve ilerleme
+  ekranları, komut satırı arayüzü ve çeviri altyapısı.
+- **Mahmut Tosun:** `pkexec` ile çalışan yetkili yardımcı süreç, APT
+  entegrasyonu (`Status-Fd`, depo bileşeni, `dpkg --configure -a`), kilit
+  mekanizması, kalıcı günlük, atomik/yedekli dosya kopyalama, `polkit`
+  kuralı ve `.deb` paketleme.
+- **Merve Gül Yıldız:** Profil biçimi, doğrulayıcı ve profil içerikleri
+  (`merve/dogrulayici_profiller` dalında).
 
 ## Çalıştırma
 
@@ -37,46 +38,82 @@ varsa paket durumları ondan okunur, yoksa `dpkg-query` / `apt-cache`
 kullanılır; ikisi de yoksa (Pardus dışı bir makinede arayüz
 geliştirirken) her paket "kurulu değil" kabul edilir.
 
-### Yetkili yardımcı yokken
+### Yetkili yardımcı ve benzetim kipi
 
-Yardımcı süreç (`bin/pardus-ortam-kurucu-yardimci`) henüz yazılmadığı
-için uygulama kendiliğinden **benzetim kipine** düşer: aynı olay
-protokolünü üretir, ilerleme ve özet ekranları gerçekteki gibi dolar,
-**sistemde hiçbir şey değişmez**. Ekranlarda ve özette bu durum açıkça
-yazılır. Yardımcı kurulduğunda hiçbir değişiklik gerekmeden gerçek
-kurulum yoluna geçilir (`--sahte-yardimci` ile benzetim zorlanabilir).
+Yetkili yardımcı (`bin/pardus-ortam-kurucu-yardimci`) kurulu olduğu için
+uygulama varsayılan olarak gerçek kurulum yolunu (`pkexec`) kullanır.
+Sistemi değiştirmeden önizleme/akış denemek için arayüzde **Deneme kipi**
+seçilebilir ya da komut satırından:
+
+```sh
+./bin/pardus-ortam-kurucu-yardimci --profil hastane --deneme
+./bin/pardus-ortam-kurucu --profil hastane --deneme --evet --sahte-yardimci
+```
+
+`--sahte-yardimci` verildiğinde (veya yardımcı ikilisi yoksa) uygulama
+parola sormadan benzetim kipinde çalışır ve sistemde hiçbir şey değiştirmez.
+
+## .deb Paketleme ve Kurulum
+
+Pardus 25 (veya Debian) üzerinde `debhelper`, `dh-python` ve `gettext`
+kuruluyken paket doğrudan üretilebilir:
+
+```sh
+dpkg-buildpackage -us -uc
+sudo apt install ../pardus-ortam-kurucu_*.deb
+```
+
+Paket kurulduğunda:
+- Uygulama `/usr/bin/pardus-ortam-kurucu`, yetkili yardımcı
+  `/usr/libexec/pardus-ortam-kurucu-yardimci` altına kurulur.
+- Polkit eylem dosyası `/usr/share/polkit-1/actions/tr.org.pardus.ortam-kurucu.policy`
+  ve masaüstü kısayolu `/usr/share/applications/` altına yerleştirilir.
+- Kurulum günlükleri `/var/log/pardus-ortam-kurucu/` altına, üzerine
+  yazılan yapılandırma dosyalarının yedekleri `/var/backups/pardus-ortam-kurucu/`
+  altına kaydedilir.
 
 ## Dizin düzeni
 
 ```
-bin/pardus-ortam-kurucu        tek giriş noktası (GUI + CLI)
+bin/pardus-ortam-kurucu           tek giriş noktası (GUI + CLI)
+bin/pardus-ortam-kurucu-yardimci  pkexec ile çalışan yetkili yardımcı
 pardus_ortam_kurucu/
-  yollar.py                    kaynak ağacı / kurulu sistem yol çözümü
-  i18n.py                      çeviri altyapısı (gettext)
-  cli.py                       komut satırı arayüzü (G-11)
+  yollar.py                       kaynak ağacı / kurulu sistem yol çözümü
+  i18n.py                         çeviri altyapısı (gettext)
+  cli.py                          komut satırı arayüzü (G-11)
   cekirdek/
-    modeller.py                Profil, Plan, Adim … (ortak sözleşme)
-    profil.py                  YAML okuma  [geçici — Merve'nin doğrulayıcısı gelecek]
-    paket_sorgu.py             python3-apt / dpkg-query ile paket durumu
-    plan.py                    kurulum planı (G-02) ve ön koşullar (G-15)
-    olaylar.py                 yardımcı ↔ arayüz olay protokolü
-    yardimci_istemci.py        pkexec ile yardımcıyı başlatma
-    sahte_yardimci.py          yardımcının benzetimi (geliştirme/demo)
-    takipci.py                 olay akışı → adım durumları + özet
+    modeller.py                   Profil, Plan, Adim … (ortak sözleşme)
+    profil.py                     YAML okuma  [Merve'nin doğrulayıcısı ile birleşecek]
+    paket_sorgu.py                python3-apt / dpkg-query ile paket durumu
+    plan.py                       kurulum planı (G-02) ve ön koşullar (G-15)
+    olaylar.py                    yardımcı ↔ arayüz olay protokolü
+    yardimci_istemci.py           pkexec ile yardımcıyı başlatma
+    sahte_yardimci.py             yardımcının benzetimi (geliştirme/demo)
+    takipci.py                    olay akışı → adım durumları + özet
+  yardimci/
+    yurutucu.py                   adım adım kurulum orkestrasyonu ve olay akışı
+    guvenlik.py                   root sahipliği, izin ve yol doğrulaması
+    kilit.py                      uygulama kilidi (flock) ve APT/dpkg kilit algılama
+    apt_yonetici.py               depo bileşeni açma, dpkg kurtarma, APT Status-Fd
+    yedekleme.py                  atomik ve yedekli dosya kopyalama (idempotent)
+    betik.py                      kabuk enjeksiyonu olmadan alt süreç betik yürütme
+    gunluk.py                     kalıcı oturum günlüğü (/var/log/pardus-ortam-kurucu)
   arayuz/
-    uygulama.py                Gtk.Application
-    pencere.py                 ana pencere, sayfa geçişleri
-    profil_listesi.py          profil düğmeleri (G-01)
-    onizleme.py                önizleme ekranı (G-02, G-13, G-20, G-21)
-    ilerleme.py                ilerleme ekranı (G-05)
-    ozet.py                    özet ekranı (G-09)
-    ogeler.py                  ortak küçük parçalar
-veri/arayuz/*.ui               Glade (GtkBuilder) dosyaları
-veri/masaustu/*.desktop        masaüstü kısayolu
-po/                            çeviri altyapısı (tr, en)
-profiller/                     arayüz denemesi için taslak profiller
-testler/                       pytest birim testleri
-belgeler/ekran-goruntuleri/    dört ekranın görüntüsü
+    uygulama.py                   Gtk.Application
+    pencere.py                    ana pencere, sayfa geçişleri
+    profil_listesi.py             profil düğmeleri (G-01)
+    onizleme.py                   önizleme ekranı (G-02, G-13, G-20, G-21)
+    ilerleme.py                   ilerleme ekranı (G-05)
+    ozet.py                       özet ekranı (G-09)
+    ogeler.py                     ortak küçük parçalar
+veri/arayuz/*.ui                  Glade (GtkBuilder) dosyaları
+veri/masaustu/*.desktop           masaüstü kısayolu
+veri/polkit/*.policy              polkit eylem dosyası
+debian/                           debhelper .deb paketleme dosyaları
+po/                               çeviri altyapısı (tr, en)
+profiller/                        profil tanımları ve betikleri
+testler/                          pytest birim testleri
+belgeler/ekran-goruntuleri/       dört ekranın görüntüsü
 ```
 
 ## Ekranlar
@@ -156,25 +193,26 @@ Glade dosyalarındaki `translatable="yes"` dizeleri GTK tarafından
 ## Testler
 
 ```sh
-python3 -m pytest testler -q      # 42 test
-shellcheck profiller/*/betikler/*.sh
+python3 -m pytest testler -q      # 70 test
+shellcheck profiller/*/betikler/*.sh debian/pardus-ortam-kurucu.postinst
 ```
 
 Testler profil okumayı (bozuk YAML, `..` içeren hedef yolu gibi
 reddedilmesi gereken durumlar dahil), plan çıkarmayı (kurulu paketin
 atlanması, grup seçimi, aynı dosyanın atlanması, adım sırası), olay
 protokolünü, ilerleme takipçisini (yarıda kesilme ve iptal dahil),
-komut satırını (onay verilmeden kurulum başlamaması dahil) ve çeviri
-altyapısını kapsıyor. Grafik arayüz dört sayfa boyunca elle denendi;
-görüntüler `belgeler/ekran-goruntuleri/` altında.
+komut satırını (onay verilmeden kurulum başlamaması dahil), çeviri
+altyapısını ve yetkili yardımcı bileşenlerini (root/izin güvenliği,
+uygulama ve APT kilitleri, kalıcı günlük, idempotent yedekli dosya
+kopyalama, betik yürütme, APT `Status-Fd`/depo bileşeni, polkit XML ve
+`.deb` paketleme dosyaları) kapsıyor. Grafik arayüz dört sayfa boyunca
+elle denendi; görüntüler `belgeler/ekran-goruntuleri/` altında.
 
 ## Bilinen sınırlar
 
-- `cekirdek/profil.py` ve `profiller/` altındaki içerik geçicidir;
-  Merve'nin doğrulayıcısı ve profilleriyle değiştirilecek.
-- Yetkili yardımcı yazılana kadar kurulum benzetimle gösterilir.
+- `cekirdek/profil.py` ve `profiller/` altındaki içerik, Merve'nin
+  `merve/dogrulayici_profiller` dalındaki doğrulayıcı ve profillerle
+  birleştirildiğinde güncellenecek.
 - Dil menüsünden yapılan değişiklik, açık olan pencerede Glade'den gelen
   dizelere uygulanmıyor; uygulamayı yeniden açmak gerekiyor. `--dil`
   seçeneği ve sistem dili ilk açılışta doğru çalışıyor.
-- `veri/masaustu/*.desktop` burada duruyor ama `.deb` paketlemesi ve
-  polkit eylem dosyası Mahmut'un kaleminde.
