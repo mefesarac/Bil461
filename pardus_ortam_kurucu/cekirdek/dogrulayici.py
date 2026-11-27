@@ -37,6 +37,7 @@ from typing import Any
 UST_ALANLAR = (
     "kimlik",
     "ad",
+    "aciklama",
     "simge",
     "surum",
     "pardus",
