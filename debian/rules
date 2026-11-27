@@ -1,0 +1,44 @@
+#!/usr/bin/make -f
+
+export PYBUILD_DISABLE=test
+
+%:
+	dh $@ --with python3
+
+override_dh_auto_build:
+	$(MAKE) -C po
+
+override_dh_auto_install:
+	# Python paketi
+	mkdir -p debian/pardus-ortam-kurucu/usr/lib/python3/dist-packages
+	cp -a pardus_ortam_kurucu debian/pardus-ortam-kurucu/usr/lib/python3/dist-packages/
+	find debian/pardus-ortam-kurucu/usr/lib/python3/dist-packages -name '__pycache__' -exec rm -rf {} +
+
+	# Çalıştırılabilir giriş noktaları
+	install -Dm755 bin/pardus-ortam-kurucu \
+		debian/pardus-ortam-kurucu/usr/bin/pardus-ortam-kurucu
+	install -Dm755 bin/pardus-ortam-kurucu-yardimci \
+		debian/pardus-ortam-kurucu/usr/libexec/pardus-ortam-kurucu-yardimci
+
+	# Arayüz (Glade), masaüstü kısayolu ve polkit eylem dosyası
+	install -dm755 debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/arayuz
+	install -m644 veri/arayuz/*.ui \
+		debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/arayuz/
+	install -Dm644 veri/masaustu/tr.org.pardus.OrtamKurucu.desktop \
+		debian/pardus-ortam-kurucu/usr/share/applications/tr.org.pardus.OrtamKurucu.desktop
+	install -Dm644 veri/polkit/tr.org.pardus.ortam-kurucu.policy \
+		debian/pardus-ortam-kurucu/usr/share/polkit-1/actions/tr.org.pardus.ortam-kurucu.policy
+
+	# Sistem profilleri (yalnızca root tarafından yazılabilir)
+	install -dm755 debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/profiller
+	cp -a profiller/* debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/profiller/
+	find debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/profiller -type d -exec chmod 755 {} +
+	find debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/profiller -type f -exec chmod 644 {} +
+	find debian/pardus-ortam-kurucu/usr/share/pardus-ortam-kurucu/profiller -name '*.sh' -exec chmod 755 {} +
+
+	# Çeviriler (.mo)
+	$(MAKE) -C po kur DESTDIR=$(CURDIR)/debian/pardus-ortam-kurucu PREFIX=/usr
+
+override_dh_auto_clean:
+	$(MAKE) -C po temizle
+	dh_auto_clean

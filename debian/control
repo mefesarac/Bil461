@@ -1,0 +1,37 @@
+Source: pardus-ortam-kurucu
+Section: admin
+Priority: optional
+Maintainer: Mahmut Tosun <mahmut.tosun@ornek.invalid>
+Uploaders: Mehmet Efe Saraç <mehmet.efe.sarac@ornek.invalid>,
+ Merve Gül Yıldız <merve.gul.yildiz@ornek.invalid>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ gettext,
+ python3-all
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: pardus-ortam-kurucu
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ apt,
+ dpkg,
+ gir1.2-gtk-3.0,
+ polkitd | policykit-1,
+ python3-apt,
+ python3-gi,
+ python3-yaml
+Recommends:
+ psmisc
+Description: Kullanım alanına göre tek tıkla Pardus ortam kurulumu
+ Pardus Ortam Kurucu; hastane, ofis, akıllı tahta, okul laboratuvarı ve
+ yazılım geliştirme gibi kullanım alanlarına özel paket, sürücü ve
+ yapılandırmaları önceden tanımlı YAML profilleriyle tek tıkla kuran bir
+ GTK 3 ve komut satırı uygulamasıdır.
+ .
+ Arayüz sıradan kullanıcı haklarıyla çalışır; paket kurulumu, yedekli
+ dosya kopyalama ve betik çalıştırma işlemleri yalnızca onaydan sonra
+ pkexec ile başlatılan yetkili yardımcı süreç tarafından yürütülür.

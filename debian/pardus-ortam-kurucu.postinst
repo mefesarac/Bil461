@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "configure" ]; then
+    install -d -o root -g root -m 0755 /var/log/pardus-ortam-kurucu
+    install -d -o root -g root -m 0700 /var/backups/pardus-ortam-kurucu
+
+    if [ -d /usr/share/pardus-ortam-kurucu/profiller ]; then
+        chown -R root:root /usr/share/pardus-ortam-kurucu/profiller
+        chmod -R go-w /usr/share/pardus-ortam-kurucu/profiller
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

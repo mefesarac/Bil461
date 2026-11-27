@@ -1,0 +1,8 @@
+pardus-ortam-kurucu (0.3.0) yirmibes; urgency=medium
+
+  * İlk Debian/Pardus 25 paketi.
+  * Yetkili yardımcı süreç (pkexec), APT Status-Fd entegrasyonu, kilit
+    mekanizması, kalıcı günlük ve yedekli dosya kopyalama eklendi.
+  * Polkit eylem dosyası ve masaüstü kısayolu dahil edildi.
+
+ -- Mahmut Tosun <mahmut.tosun@ornek.invalid>  Fri, 27 Nov 2026 17:55:00 +0300
