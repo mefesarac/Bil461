@@ -1,3 +1,13 @@
+# Hastane / sağlık birimi profili
+#
+# Poliklinik, kayıt ve laboratuvar bilgisayarları. Asıl iş HBYS istemcisi,
+# MEDULA ve e-Nabız üzerinden yürüyor; bunların çoğu web tabanlı ya da Java
+# istemcisi. Reçete ve rapor imzası için akıllı kartlı e-imza şart.
+# HBYS istemcisinin kendisi kuruma özel olduğu için profilde yok; profil
+# onun çalışacağı ortamı (Java, kart okuyucu, yazıcı) hazırlıyor.
+#
+# Biçim: belgeler/profil-bicimi.md
+
 kimlik: hastane
 ad: Hastane / Sağlık Birimi
 aciklama: Poliklinik ve kayıt bilgisayarları için Java, e-imza ve kart okuyucu desteği
@@ -7,27 +17,38 @@ depo_bilesenleri: [main, contrib, non-free]
 
 paketler:
   zorunlu:
+    # Java: HBYS istemcileri ve imza uygulamaları
     - openjdk-21-jre
+    - icedtea-netx            # .jnlp (Java Web Start) dosyalarını açar
+    # Akıllı kart / e-imza altyapısı
     - pcscd
     - pcsc-tools
     - libccid
     - opensc
+    - opensc-pkcs11
+    # Tarayıcı ve yazıcı
+    - firefox-esr
     - cups
     - printer-driver-all
-    - firefox-esr
+    - system-config-printer
+
   istege_bagli:
-    eski_java:
-      aciklama: Eski HBYS istemcileri için Java 8
-      paketler: [oracle-java8-jre]
     e_imza:
-      aciklama: e-İmza ve akıllı kart yönetimi (kapalı lisanslı)
+      aciklama: AKİS kart yöneticisi ve e-imza istemcisi (kapalı lisanslı)
       paketler: [akia, arksigner-pub]
       varsayilan: true
+    eski_java:
+      aciklama: Eski HBYS istemcileri için Java 8 (kapalı lisanslı)
+      paketler: [oracle-java8-jre]
     etiket_barkod:
       aciklama: Numune / bileklik etiketi ve barkod araçları
       paketler: [glabels, zint, zbar-tools]
+    uzaktan_destek:
+      aciklama: Bilgi işlemin uzaktan destek verebilmesi için
+      paketler: [x2goclient, remmina]
 
 dosyalar:
+  # Kurum tarayıcı politikası: telemetri kapalı, varsayılan tarayıcı sorusu yok
   - kaynak: dosyalar/firefox-kurum.json
     hedef: /usr/lib/firefox-esr/distribution/policies.json
 

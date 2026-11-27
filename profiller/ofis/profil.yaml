@@ -1,32 +1,74 @@
+# Ofis / büro profili (kamu kurumu)
+#
+# Belediye ve bakanlık ofisleri. Günlük işler EBYS (elektronik belge
+# yönetim sistemi) üzerinden e-imza ile yürüyor; yanında ofis paketi,
+# yazıcı/tarayıcı ve birime göre özel uygulamalar var.
+#
+# Biçim: belgeler/profil-bicimi.md
+
 kimlik: ofis
 ad: Ofis / Büro
 aciklama: Belediye ve bakanlık ofisleri için ofis yazılımları, yazıcı/tarayıcı ve e-imza
 surum: 1
 pardus: ">=23.0"
-depo_bilesenleri: [main, contrib]
+depo_bilesenleri: [main, contrib, non-free]
 
 paketler:
   zorunlu:
+    # Ofis paketi, Türkçe dil ve yazım denetimi
     - libreoffice
     - libreoffice-l10n-tr
     - hunspell-tr
+    # MS Office belgeleriyle aynı satır/sayfa düzeni için yazı tipleri
+    # (Calibri ve Cambria ile ölçüleri aynı)
     - fonts-crosextra-carlito
     - fonts-crosextra-caladea
+    # E-posta, PDF, tarayıcı
     - thunderbird
+    - evince
+    - firefox-esr
+    # Yazıcı ve tarayıcı (scanner)
     - cups
+    - printer-driver-all
+    - sane-utils
     - simple-scan
+    # Uzak masaüstü
     - remmina
+
   istege_bagli:
+    e_imza:
+      aciklama: EBYS için e-imza ve akıllı kart desteği (akia ve arksigner-pub kapalı lisanslı)
+      paketler: [pcscd, libccid, opensc, openjdk-21-jre, akia, arksigner-pub]
+      varsayilan: true
     yazici_hp:
-      aciklama: HP yazıcı ve tarayıcı desteği
+      aciklama: HP yazıcı ve tarayıcı sürücüleri
       paketler: [hplip]
+    vpn:
+      aciklama: Kurum ağına uzaktan bağlanmak için VPN eklentileri
+      paketler: [network-manager-openvpn-gnome, network-manager-openconnect-gnome]
+    etki_alani:
+      aciklama: Kurumun etki alanına (domain) katılım aracı
+      paketler: [pardus-domain-joiner]
     adliye:
-      aciklama: UYAP Editör (kapalı lisanslı)
+      aciklama: Adalet birimleri için UYAP Doküman Editörü (kapalı lisanslı)
       paketler: [uyapeditor]
     mali:
-      aciklama: e-Beyanname (kapalı lisanslı)
+      aciklama: Mali işler için e-Beyanname (kapalı lisanslı)
       paketler: [ebyn]
 
+dosyalar:
+  # Office belgeleri LibreOffice ile, PDF'ler Evince ile açılsın.
+  # Masaüstüne özel dosyalar tüm kullanıcılar için geçerli (XDG kuralı);
+  # kullanıcı kendi seçimini yaparsa onunki önceliklidir.
+  - kaynak: dosyalar/mimeapps.list
+    hedef: /etc/xdg/xfce-mimeapps.list
+  - kaynak: dosyalar/mimeapps.list
+    hedef: /etc/xdg/gnome-mimeapps.list
+  - kaynak: dosyalar/firefox-kurum.json
+    hedef: /usr/lib/firefox-esr/distribution/policies.json
+
 betikler:
+  once:
+    - betikler/00-depo-kontrol.sh
   sonra:
-    - betikler/10-varsayilan-uygulamalar.sh
+    - betikler/10-pcscd-etkinlestir.sh

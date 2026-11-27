@@ -1,152 +1,109 @@
 """YAML profil dosyalarının okunması.
 
-NOT (görev dağılımı): Profil biçiminin kesinleşmesi ve asıl doğrulayıcı
-Merve'nin işi. Burada arayüzün ve komut satırının çalışabilmesi için
-*geçici* ve temkinli bir okuyucu var: doğrulayıcı hazır olduğunda bu
-modülün gövdesi onunla değiştirilecek, ``profilleri_yukle`` / ``Profil``
-imzaları (arayüzün bağlı olduğu sözleşme) aynı kalacak.
+Profil dosyası önce ``dogrulayici`` ile denetlenir; hata varsa profil
+reddedilir ve ``ProfilHatasi`` içinde **tüm** hatalar listelenir. Hata
+yoksa veri arayüzün kullandığı ``Profil`` nesnesine çevrilir.
+
+Arayüzün ve komut satırının bağlı olduğu sözleşme değişmedi:
+``profil_oku``, ``profilleri_yukle``, ``profil_bul`` ve ``ProfilHatasi``
+aynı adlarla ve aynı dönüş değerleriyle duruyor.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
-
 from ..yollar import profil_dizinleri
+from .dogrulayici import KAPALI_LISANSLI_PAKETLER, Bulgu, dosyayi_dogrula
 from .modeller import IstegeBagliGrup, Profil
 
-#: Pardus 25 depolarında kapalı lisanslı olduğu bilinen paketler (G-21).
-#: Kesin liste profil dosyalarında ``kapali_lisansli:`` ile verilir; bu
-#: küme yalnızca varsayılan.
-KAPALI_LISANSLI_PAKETLER = frozenset(
-    {
-        "akia",
-        "arksigner-pub",
-        "oracle-java8-jre",
-        "jdk-11",
-        "uyapeditor",
-        "ebyn",
-        "anydesk",
-        "pictoblox",
-        "eba-certs",
-    }
-)
+__all__ = [
+    "KAPALI_LISANSLI_PAKETLER",
+    "ProfilHatasi",
+    "profil_bul",
+    "profil_oku",
+    "profilleri_yukle",
+]
 
 
 class ProfilHatasi(Exception):
-    """Profil dosyası okunamadı ya da doğrulamayı geçemedi."""
+    """Profil dosyası okunamadı ya da doğrulamayı geçemedi.
+
+    ``bulgular`` alanında doğrulayıcının bulduğu hatalar ve uyarılar durur;
+    ileti ise hepsini okunur biçimde içerir.
+    """
+
+    def __init__(self, ileti: str, bulgular: list[Bulgu] | None = None) -> None:
+        super().__init__(ileti)
+        self.bulgular = list(bulgular or [])
 
 
-def _dize_listesi(deger, nerede: str) -> tuple[str, ...]:
-    if deger is None:
-        return ()
-    if not isinstance(deger, list) or not all(isinstance(d, str) for d in deger):
-        raise ProfilHatasi(f"{nerede}: dize listesi bekleniyordu")
-    return tuple(deger)
+def _hata_iletisi(yol: Path, hatalar: list[Bulgu]) -> str:
+    if len(hatalar) == 1:
+        return f"{yol}: {_bulgu_metni(hatalar[0])}"
+    satirlar = [f"{yol}: {len(hatalar)} hata"]
+    satirlar += [f"  - {_bulgu_metni(b)}" for b in hatalar]
+    return "\n".join(satirlar)
 
 
-def _goreli_yol_dogrula(deger: str, nerede: str) -> str:
-    """Profil dizininden çıkan yolları reddeder (güvenlik gereksinimi)."""
-    yol = Path(deger)
-    if yol.is_absolute() or ".." in yol.parts:
-        raise ProfilHatasi(f"{nerede}: profil dizini dışına çıkan yol: {deger}")
-    return deger
+def _bulgu_metni(bulgu: Bulgu) -> str:
+    return f"{bulgu.alan}: {bulgu.ileti}" if bulgu.alan else bulgu.ileti
 
 
-def _hedef_yol_dogrula(deger: str, nerede: str) -> str:
-    yol = Path(deger)
-    if not yol.is_absolute() or ".." in yol.parts:
-        raise ProfilHatasi(f"{nerede}: hedef mutlak ve '..' içermeyen bir yol olmalı: {deger}")
-    return deger
-
-
-def profil_oku(yol: Path, kullanici_profili: bool = False) -> Profil:
-    """Tek bir ``profil.yaml`` dosyasını okur."""
-    try:
-        with yol.open(encoding="utf-8") as dosya:
-            veri = yaml.safe_load(dosya)
-    except (OSError, yaml.YAMLError) as hata:
-        raise ProfilHatasi(f"{yol}: okunamadı: {hata}") from hata
-
-    if not isinstance(veri, dict):
-        raise ProfilHatasi(f"{yol}: dosyanın kökü bir eşleme olmalı")
-
-    kimlik = veri.get("kimlik")
-    ad = veri.get("ad")
-    if not isinstance(kimlik, str) or not kimlik:
-        raise ProfilHatasi(f"{yol}: 'kimlik' alanı zorunlu")
-    if not isinstance(ad, str) or not ad:
-        raise ProfilHatasi(f"{yol}: 'ad' alanı zorunlu")
-
-    paketler = veri.get("paketler") or {}
-    if not isinstance(paketler, dict):
-        raise ProfilHatasi(f"{yol}: 'paketler' bir eşleme olmalı")
-    zorunlu = _dize_listesi(paketler.get("zorunlu"), f"{yol}: paketler.zorunlu")
-
-    gruplar: list[IstegeBagliGrup] = []
-    istege_bagli = paketler.get("istege_bagli") or {}
-    if not isinstance(istege_bagli, dict):
-        raise ProfilHatasi(f"{yol}: 'paketler.istege_bagli' bir eşleme olmalı")
-    for grup_kimlik, govde in istege_bagli.items():
+def _gruplar(paketler: dict) -> tuple[IstegeBagliGrup, ...]:
+    gruplar = []
+    for kimlik, govde in (paketler.get("istege_bagli") or {}).items():
         if isinstance(govde, list):  # kısa biçim: grup: [paket, paket]
             govde = {"paketler": govde}
-        if not isinstance(govde, dict):
-            raise ProfilHatasi(f"{yol}: istege_bagli.{grup_kimlik} okunamadı")
         gruplar.append(
             IstegeBagliGrup(
-                kimlik=str(grup_kimlik),
-                aciklama=str(govde.get("aciklama", grup_kimlik)),
-                paketler=_dize_listesi(
-                    govde.get("paketler"), f"{yol}: istege_bagli.{grup_kimlik}.paketler"
-                ),
+                kimlik=str(kimlik),
+                aciklama=str(govde.get("aciklama") or kimlik),
+                paketler=tuple(govde.get("paketler") or ()),
                 varsayilan=bool(govde.get("varsayilan", False)),
             )
         )
+    return tuple(gruplar)
 
-    dosyalar: list[tuple[str, str]] = []
-    for sira, girdi in enumerate(veri.get("dosyalar") or []):
-        if not isinstance(girdi, dict) or "kaynak" not in girdi or "hedef" not in girdi:
-            raise ProfilHatasi(f"{yol}: dosyalar[{sira}] 'kaynak' ve 'hedef' içermeli")
-        dosyalar.append(
-            (
-                _goreli_yol_dogrula(str(girdi["kaynak"]), f"{yol}: dosyalar[{sira}].kaynak"),
-                _hedef_yol_dogrula(str(girdi["hedef"]), f"{yol}: dosyalar[{sira}].hedef"),
-            )
-        )
 
+def profil_oku(yol: Path, kullanici_profili: bool = False) -> Profil:
+    """Tek bir ``profil.yaml`` dosyasını okur ve doğrular.
+
+    Doğrulama hatası varsa ``ProfilHatasi`` fırlatır. Uyarılar (ör. betik
+    dosyası bulunamadı) profili engellemez; kurulum planı bunları ayrıca
+    gösterir.
+    """
+    veri, sonuc = dosyayi_dogrula(yol)
+    if not sonuc.gecerli:
+        raise ProfilHatasi(_hata_iletisi(yol, sonuc.hatalar), sonuc.bulgular)
+
+    # Buradan sonra veri doğrulayıcıdan geçti: alanların türleri doğru.
+    paketler = veri.get("paketler") or {}
+    zorunlu = tuple(paketler.get("zorunlu") or ())
+    gruplar = _gruplar(paketler)
     betikler = veri.get("betikler") or {}
-    if not isinstance(betikler, dict):
-        raise ProfilHatasi(f"{yol}: 'betikler' bir eşleme olmalı")
-    once = tuple(
-        _goreli_yol_dogrula(b, f"{yol}: betikler.once")
-        for b in _dize_listesi(betikler.get("once"), f"{yol}: betikler.once")
-    )
-    sonra = tuple(
-        _goreli_yol_dogrula(b, f"{yol}: betikler.sonra")
-        for b in _dize_listesi(betikler.get("sonra"), f"{yol}: betikler.sonra")
-    )
 
     tum_paketler = set(zorunlu)
     for grup in gruplar:
         tum_paketler.update(grup.paketler)
-    bildirilen_kapali = set(_dize_listesi(veri.get("kapali_lisansli"), f"{yol}: kapali_lisansli"))
+    bildirilen_kapali = set(veri.get("kapali_lisansli") or ())
 
+    pardus = veri.get("pardus")
     return Profil(
-        kimlik=kimlik,
-        ad=ad,
-        aciklama=str(veri.get("aciklama", "")),
+        kimlik=veri["kimlik"],
+        ad=veri["ad"],
+        aciklama=str(veri.get("aciklama") or ""),
         simge=veri.get("simge"),
         surum=int(veri.get("surum", 1)),
-        pardus=veri.get("pardus"),
-        depo_bilesenleri=_dize_listesi(
-            veri.get("depo_bilesenleri"), f"{yol}: depo_bilesenleri"
-        ),
+        pardus=None if pardus is None else str(pardus),
+        depo_bilesenleri=tuple(veri.get("depo_bilesenleri") or ()),
         zorunlu_paketler=zorunlu,
-        istege_bagli=tuple(gruplar),
-        dosyalar=tuple(dosyalar),
-        betikler_once=once,
-        betikler_sonra=sonra,
+        istege_bagli=gruplar,
+        dosyalar=tuple(
+            (girdi["kaynak"], girdi["hedef"]) for girdi in (veri.get("dosyalar") or ())
+        ),
+        betikler_once=tuple(betikler.get("once") or ()),
+        betikler_sonra=tuple(betikler.get("sonra") or ()),
         kapali_lisansli=frozenset(
             bildirilen_kapali | (tum_paketler & KAPALI_LISANSLI_PAKETLER)
         ),

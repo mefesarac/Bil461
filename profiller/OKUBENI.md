@@ -1,14 +1,18 @@
-# profiller/ — arayüz denemesi için taslak profiller
+# profiller/
 
-Profillerin **gerçek içeriği, betikleri ve doğrulama betikleri Merve'nin
-görevi** (takvimde "Hastane ve ofis profillerinin içeriği, betikleri ve
-doğrulama betikleri" kalemi). Buradaki dosyalar yalnızca arayüzün ve
-komut satırının çalıştırılıp denenebilmesi için konmuş taslaklardır:
-paket adları `alan-yazilimlari.md` listesinden alındı, betikler ise
-`set -eu` ile yazılmış, tekrar çalıştırılmaya uygun (idempotent) birer
-iskelet.
+Pardus Ortam Kurucu ile gelen kullanım alanı profilleri: `hastane`, `ofis`,
+`akilli-tahta`. Her klasörde profilin tarifi (`profil.yaml`), kurulum
+betikleri (`betikler/`), sisteme kopyalanacak dosyalar (`dosyalar/`) ve
+kurulumdan sonra çalıştırılan doğrulama betiği (`dogrula.sh`) var.
 
-Profil dosyası biçimi `gereksinimler.md` bölüm 6'daki taslağı izler.
-Biçim kesinleştiğinde bu dosyalar Merve'nin yazdıklarıyla değiştirilecek;
-arayüz tarafında bir değişiklik gerekmeyecek çünkü arayüz profil
-dosyasını değil `cekirdek.Profil` nesnesini görüyor.
+Profil biçimi, betik yazma kuralları ve yeni profil ekleme:
+[`belgeler/profil-bicimi.md`](../belgeler/profil-bicimi.md).
+
+Profil dosyalarını denetlemek için:
+
+```sh
+python3 -m pardus_ortam_kurucu.dogrula profiller/*/profil.yaml
+```
+
+Paket listeleri Pardus 25 depolarında kontrol edildi; kurumlardan geri
+bildirim geldikçe güncellenecek.
