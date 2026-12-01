@@ -1,0 +1,11 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DontCheckDefaultBrowser": true,
+    "Homepage": {
+      "URL": "about:blank",
+      "StartPage": "homepage"
+    }
+  }
+}

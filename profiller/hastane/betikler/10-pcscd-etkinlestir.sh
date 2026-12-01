@@ -1,18 +1,25 @@
 #!/bin/sh
-# Kurulum sonrası: kart okuyucu servisini etkinleştir.
-# Tekrar çalıştırılmaya uygun: zaten etkinse hiçbir şey yapmaz (G-12).
+# Kurulum sonrası: akıllı kart okuyucu servisini (pcscd) etkinleştir.
+#
+# Yetkili yardımcı tarafından root olarak, paket kurulumundan SONRA çalışır.
+# Tekrar çalıştırılmaya uygundur: zaten etkinse "enable --now" bir şey
+# değiştirmez.
+#
+# Not: Debian/Pardus'ta pcscd "soket etkinleştirmeli" çalışır. pcscd.socket
+# her zaman dinler, pcscd.service ise bir program kart okuyucuya ilk kez
+# eriştiğinde systemd tarafından başlatılır. Bu yüzden servisi değil
+# soketi etkinleştiriyoruz.
 set -eu
 
-if ! command -v systemctl >/dev/null 2>&1; then
-    echo "systemctl yok, atlanıyor"
+if [ ! -d /run/systemd/system ]; then
+    echo "systemd çalışmıyor, atlanıyor"
     exit 0
 fi
 
-if systemctl is-enabled --quiet pcscd.service 2>/dev/null; then
-    echo "pcscd zaten etkin"
-else
-    systemctl enable pcscd.service
+if ! systemctl cat pcscd.socket >/dev/null 2>&1; then
+    echo "pcscd kurulu değil, atlanıyor"
+    exit 0
 fi
 
-systemctl is-active --quiet pcscd.service || systemctl start pcscd.service
+systemctl enable --now pcscd.socket
 echo "pcscd etkin"

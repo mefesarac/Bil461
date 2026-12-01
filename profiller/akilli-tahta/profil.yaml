@@ -1,0 +1,58 @@
+# Akıllı tahta / sınıf profili
+#
+# Okullardaki etkileşimli tahtalar. Pardus ETAP sürümünde ETA uygulamaları
+# (ekran klavyesi, dokunmatik sürücüsü, menü) hazır geliyor; ama bu
+# paketler yalnızca ETAP deposunda var. Normal Pardus'a kurulan bir tahtada
+# ekran klavyesi ve dokunmatik ayarı için Debian'daki karşılıkları
+# (onboard, xinput-calibrator) zorunlu paketlerde, ETA paketleri ise
+# isteğe bağlı "etap" grubunda. ETAP dışında bu grup seçilirse paketler
+# önizlemede "depoda bulunamadı" olarak görünür ve atlanır.
+#
+# Biçim: belgeler/profil-bicimi.md
+
+kimlik: akilli-tahta
+ad: Akıllı Tahta / Sınıf
+aciklama: Etkileşimli tahtalar için ekran klavyesi, dokunmatik ayarı, çizim ve eğitim yazılımları
+surum: 1
+pardus: ">=23.0"
+depo_bilesenleri: [main, contrib, non-free]
+
+paketler:
+  zorunlu:
+    - onboard                 # ekran klavyesi
+    - xinput-calibrator       # dokunmatik ekran kalibrasyonu
+    - xournalpp               # tahtaya yazma / not alma
+    - vlc                     # video
+
+  istege_bagli:
+    tahta_yazilimlari:
+      aciklama: Tahta ve sunum yazılımları (OpenBoard, Pardus Kalem)
+      paketler: [openboard, pardus-pen]
+      varsayilan: true
+    meb:
+      aciklama: E-Tahta uygulaması ve EBA kök sertifikaları
+      paketler: [e-tahta, eba-certs]
+      varsayilan: true
+    egitim:
+      aciklama: Eğitim içerikleri (GCompris, Stellarium, Kalzium, KGeography)
+      paketler: [gcompris-qt, stellarium, kalzium, kgeography]
+    etap:
+      aciklama: ETA arayüz bileşenleri (yalnızca Pardus ETAP'ta bulunur)
+      paketler:
+        - eta-keyboard
+        - eta-touchdrv
+        - eta-menu
+        - eta-right-click
+        - eta-screen-cover
+        - eta-shutdown
+        - eta-qr-reader
+
+dosyalar:
+  # Ders sırasında ekranın kararmasını ve bekleme kipine geçmesini kapatır
+  # (X11 oturumları için; Pardus XFCE X11 kullanır).
+  - kaynak: dosyalar/10-ekran-kararmasin.conf
+    hedef: /etc/X11/xorg.conf.d/10-ekran-kararmasin.conf
+
+betikler:
+  once:
+    - betikler/00-depo-kontrol.sh
