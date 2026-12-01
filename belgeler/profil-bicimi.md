@@ -79,7 +79,7 @@ dosyalar:
 * `hedef` mutlak bir yol olmalı ve `..` içermemeli.
 * Aynı hedefe iki dosya yazılamaz.
 * Hedefte dosya varsa üzerine yazılmadan önce
-  `/var/lib/pardus-ortam-kurucu/yedek/<tarih>/` altına yedeklenir.
+  `/var/backups/pardus-ortam-kurucu/<oturum>/` altına yedeklenir.
 * İçeriği aynı olan dosya tekrar yazılmaz.
 
 ### `betikler`
@@ -156,7 +156,7 @@ denetlenir (`testler/test_profiller.py`).
 
 | Kimlik | Kimin için | Notlar |
 |---|---|---|
-| `hastane` | Poliklinik, kayıt, laboratuvar | Java 21, Java Web Start, kart okuyucu (`pcscd`), e-imza grubu (kapalı lisanslı), isteğe bağlı Java 8, etiket/barkod, uzaktan destek |
+| `hastane` | Poliklinik, kayıt, laboratuvar | Java 21, Java Web Start, kart okuyucu (`pcscd`), e-imza grubu (kapalı lisanslı), isteğe bağlı Java 8 / Java 11, etiket/barkod, uzaktan destek |
 | `ofis` | Belediye ve bakanlık ofisleri | LibreOffice + Türkçe, MS Office uyumlu yazı tipleri, yazıcı/tarayıcı, varsayılan uygulamalar, e-imza / VPN / etki alanı / UYAP / e-Beyanname grupları |
 | `akilli-tahta` | Okullardaki etkileşimli tahtalar | Ekran klavyesi, dokunmatik kalibrasyon, çizim, ekranın kararmaması; ETAP'ta ETA bileşenleri |
 

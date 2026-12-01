@@ -38,8 +38,8 @@ paketler:
       paketler: [akia, arksigner-pub]
       varsayilan: true
     eski_java:
-      aciklama: Eski HBYS istemcileri için Java 8 (kapalı lisanslı)
-      paketler: [oracle-java8-jre]
+      aciklama: Eski HBYS istemcileri için Java 8 ve Java 11 (kapalı lisanslı)
+      paketler: [oracle-java8-jre, jdk-11]
     etiket_barkod:
       aciklama: Numune / bileklik etiketi ve barkod araçları
       paketler: [glabels, zint, zbar-tools]

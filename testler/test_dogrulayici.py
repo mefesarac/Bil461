@@ -11,7 +11,12 @@ from pathlib import Path
 import pytest
 import yaml
 
-from pardus_ortam_kurucu.cekirdek.dogrulayici import dogrula, dosyayi_dogrula, main
+from pardus_ortam_kurucu.cekirdek.dogrulayici import (
+    dogrula,
+    dosyayi_dogrula,
+    main,
+    pardus_kosulu_saglaniyor_mu,
+)
 from pardus_ortam_kurucu.cekirdek.profil import ProfilHatasi, profil_oku
 
 KOK = Path(__file__).resolve().parent.parent
@@ -338,3 +343,27 @@ def test_komut_satiri_cikis_kodlari(tmp_path, capsys):
     assert main([str(iyi), str(kotu)]) == 1
     assert "GEÇERSİZ" in capsys.readouterr().out
     assert main([]) == 2
+
+
+
+# --- Pardus sürüm koşulu ---------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "kosul, surum, beklenen",
+    [
+        (">=23.0", "25.1", True),
+        (">=23.0", "23.0", True),
+        (">=23.0", "21", False),
+        ("==25.2", "25.2", True),
+        ("==25.2", "25.1", False),
+        ("<25", "23.3", True),
+        (">25", "25.0", False),
+        ("25", "25.1", True),
+        ("25", "23.3", False),
+        (">=23.0", "testing", None),
+        ("abc", "25.1", None),
+    ],
+)
+def test_pardus_kosulu(kosul, surum, beklenen):
+    assert pardus_kosulu_saglaniyor_mu(kosul, surum) is beklenen

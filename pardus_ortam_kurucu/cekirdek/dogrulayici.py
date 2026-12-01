@@ -70,6 +70,33 @@ PAKET_DESENI = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
 #: Örnekler: "25", ">=23.0", "==25.2"
 PARDUS_DESENI = re.compile(r"^(>=|<=|==|>|<)?\s*\d+(\.\d+)*$")
 
+
+def pardus_kosulu_saglaniyor_mu(kosul: str, surum: str) -> bool | None:
+    """Profildeki ``pardus`` koşulunun bu bilgisayarın sürümüne uyup uymadığı.
+
+    ``kosul`` profildeki yazı (ör. ``">=23.0"``), ``surum`` bilgisayarın
+    sürümü (ör. ``"25.1"``). Operatör yazılmazsa (ör. ``"25"``) yalnızca
+    yazılan kısım karşılaştırılır: ``"25"`` koşuluna 25.0 da 25.2 de uyar.
+    İkisinden biri okunamazsa ``None`` döner (karar verilemedi).
+    """
+    eslesme = re.match(r"^(>=|<=|==|>|<)?\s*(\d+(?:\.\d+)*)$", kosul.strip())
+    if not eslesme or not re.match(r"^\d+(\.\d+)*$", surum.strip()):
+        return None
+    isaret, istenen = eslesme.group(1), [int(x) for x in eslesme.group(2).split(".")]
+    mevcut = [int(x) for x in surum.strip().split(".")]
+    if isaret is None:
+        return mevcut[: len(istenen)] + [0] * (len(istenen) - len(mevcut)) == istenen
+    uzunluk = max(len(istenen), len(mevcut))
+    istenen += [0] * (uzunluk - len(istenen))
+    mevcut += [0] * (uzunluk - len(mevcut))
+    return {
+        ">=": mevcut >= istenen,
+        "<=": mevcut <= istenen,
+        "==": mevcut == istenen,
+        ">": mevcut > istenen,
+        "<": mevcut < istenen,
+    }[isaret]
+
 #: Pardus 25 depolarında kapalı lisanslı olduğu bilinen paketler (G-21).
 #: Profil kendi listesini ``kapali_lisansli:`` alanıyla da verebilir.
 KAPALI_LISANSLI_PAKETLER = frozenset(
