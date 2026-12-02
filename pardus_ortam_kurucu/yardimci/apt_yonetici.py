@@ -259,49 +259,47 @@ def apt_guncelle(
     return True
 
 
-def paketleri_kur(
-    paketler: list[str],
-    ilerleme_cb: Callable[[float, str], None] | None = None,
-    satir_cb: Callable[[str, str], None] | None = None,
-    deneme: bool = False,
-    zaman_asimi: float = 3600.0,
-) -> tuple[str, str]:
-    """Verilen paketleri ``apt-get install`` + ``Status-Fd`` ile kurar."""
-    if not paketler:
-        return "atlandi", "kurulacak paket yok"
+def kurulu_paket_kumesi() -> set[str]:
+    """Şu anda kurulu paketlerin adları (``dpkg-query``).
 
-    if deneme:
-        if satir_cb:
-            satir_cb(
-                "yardimci",
-                f"[deneme] Kurulacak paketler: {', '.join(paketler)}",
-            )
-        # apt-get --simulate sistemi değiştirmez ve root gerektirmez
-        try:
-            _basit_komut_calistir(
-                ["apt-get", "install", "--simulate", "--", *paketler],
-                satir_cb=satir_cb,
-                zaman_asimi=60.0,
-            )
-        except AptHatasi:
-            pass
-        return "atlandi", "deneme kipi"
+    Kurulumdan önce ve sonra alınan iki küme arasındaki fark, o oturumda
+    bağımlılıklarla birlikte sisteme gelen paketleri verir (G-17).
+    Adlar dpkg'nin kullandığı biçimdedir (gerekirse ``ad:mimari``).
+    """
+    try:
+        sonuc = subprocess.run(
+            ["dpkg-query", "-W", "-f", "${binary:Package}\t${db:Status-Status}\n"],
+            capture_output=True,
+            text=True,
+            env=_apt_cevre(),
+            timeout=120,
+        )
+    except (OSError, subprocess.SubprocessError) as hata:
+        raise AptHatasi(f"Kurulu paketler okunamadı: {hata}") from hata
+    if sonuc.returncode != 0:
+        raise AptHatasi(f"Kurulu paketler okunamadı (dpkg-query, kod={sonuc.returncode})")
+    kume = set()
+    for satir in sonuc.stdout.splitlines():
+        ad, _sekme, durum = satir.partition("\t")
+        if durum.strip() == "installed" and ad:
+            kume.add(ad.strip())
+    return kume
 
-    oku_fd, yaz_fd = os.pipe()
-    komut = [
-        "apt-get",
-        "install",
-        "-y",
-        "-o",
-        "Dpkg::Options::=--force-confdef",
-        "-o",
-        "Dpkg::Options::=--force-confold",
-        "-o",
-        f"APT::Status-Fd={yaz_fd}",
-        "--",
-        *paketler,
-    ]
 
+def _yalin_ad(ad: str) -> str:
+    return ad.split(":", 1)[0]
+
+
+def _apt_status_ile_calistir(
+    komut: list[str],
+    yaz_fd: int,
+    oku_fd: int,
+    ilerleme_cb: Callable[[float, str], None] | None,
+    satir_cb: Callable[[str, str], None] | None,
+    zaman_asimi: float,
+    islem_adi: str,
+) -> None:
+    """``APT::Status-Fd`` ile çalışan bir apt-get sürecini yürütür."""
     try:
         surec = subprocess.Popen(
             komut,
@@ -356,7 +354,7 @@ def paketleri_kur(
     except subprocess.TimeoutExpired as hata:
         surec.kill()
         surec.wait()
-        raise AptHatasi("Paket kurulumu zaman aşımına uğradı") from hata
+        raise AptHatasi(f"{islem_adi} zaman aşımına uğradı") from hata
     finally:
         secici.close()
         durum_dosyasi.close()
@@ -365,6 +363,131 @@ def paketleri_kur(
 
     if kod != 0:
         ayrinti = f" ({son_hata})" if son_hata else ""
-        raise AptHatasi(f"Paket kurulumu başarısız oldu (apt-get, kod={kod}){ayrinti}")
+        raise AptHatasi(f"{islem_adi} başarısız oldu (apt-get, kod={kod}){ayrinti}")
 
+
+def paketleri_kur(
+    paketler: list[str],
+    ilerleme_cb: Callable[[float, str], None] | None = None,
+    satir_cb: Callable[[str, str], None] | None = None,
+    deneme: bool = False,
+    zaman_asimi: float = 3600.0,
+) -> tuple[str, str]:
+    """Verilen paketleri ``apt-get install`` + ``Status-Fd`` ile kurar."""
+    if not paketler:
+        return "atlandi", "kurulacak paket yok"
+
+    if deneme:
+        if satir_cb:
+            satir_cb(
+                "yardimci",
+                f"[deneme] Kurulacak paketler: {', '.join(paketler)}",
+            )
+        # apt-get --simulate sistemi değiştirmez ve root gerektirmez
+        try:
+            _basit_komut_calistir(
+                ["apt-get", "install", "--simulate", "--", *paketler],
+                satir_cb=satir_cb,
+                zaman_asimi=60.0,
+            )
+        except AptHatasi:
+            pass
+        return "atlandi", "deneme kipi"
+
+    oku_fd, yaz_fd = os.pipe()
+    komut = [
+        "apt-get",
+        "install",
+        "-y",
+        "-o",
+        "Dpkg::Options::=--force-confdef",
+        "-o",
+        "Dpkg::Options::=--force-confold",
+        "-o",
+        f"APT::Status-Fd={yaz_fd}",
+        "--",
+        *paketler,
+    ]
+    _apt_status_ile_calistir(
+        komut, yaz_fd, oku_fd, ilerleme_cb, satir_cb, zaman_asimi, "Paket kurulumu"
+    )
     return "basarili", ""
+
+
+def kaldirma_benzetimi(paketler: list[str]) -> set[str]:
+    """``apt-get remove --simulate`` ile gerçekte kaldırılacak paketleri bulur.
+
+    Root gerektirmez ve sistemi değiştirmez.
+    """
+    satirlar: list[str] = []
+    kod = _basit_komut_calistir(
+        ["apt-get", "remove", "--simulate", "--", *paketler],
+        satir_cb=lambda akis, s: satirlar.append(s) if akis == "stdout" else None,
+        zaman_asimi=120.0,
+    )
+    if kod != 0:
+        raise AptHatasi(f"Kaldırma benzetimi başarısız oldu (apt-get, kod={kod})")
+    kaldirilacak = set()
+    for satir in satirlar:
+        if satir.startswith("Remv "):
+            parcalar = satir.split()
+            if len(parcalar) >= 2:
+                kaldirilacak.add(_yalin_ad(parcalar[1]))
+    return kaldirilacak
+
+
+def paketleri_kaldir(
+    paketler: list[str],
+    ilerleme_cb: Callable[[float, str], None] | None = None,
+    satir_cb: Callable[[str, str], None] | None = None,
+    deneme: bool = False,
+    zaman_asimi: float = 3600.0,
+) -> tuple[str, str]:
+    """Bir oturumun kurduğu paketleri kaldırır (G-17).
+
+    Önce benzetim yapılır: kaldırma, listede olmayan bir paketi de
+    götürecekse (ör. kurulumdan sonra bu paketlere bağımlı başka bir
+    program kurulduysa) hiçbir şey kaldırılmaz ve hata verilir. Böylece
+    geri alma, oturumun kurmadığı bir şeye dokunmaz.
+    """
+    if not paketler:
+        return "atlandi", "kaldırılacak paket yok"
+
+    hala_kurulu = kurulu_paket_kumesi()
+    hala_kurulu_yalin = {_yalin_ad(a) for a in hala_kurulu}
+    hedef = [p for p in paketler if p in hala_kurulu or _yalin_ad(p) in hala_kurulu_yalin]
+    if not hedef:
+        return "atlandi", "paketler zaten kaldırılmış"
+
+    beklenen = {_yalin_ad(p) for p in hedef}
+    fazladan = kaldirma_benzetimi(hedef) - beklenen
+    if fazladan:
+        raise AptHatasi(
+            "Paketler kaldırılırsa bu oturumda kurulmamış paketler de kaldırılacak: "
+            + ", ".join(sorted(fazladan))
+            + ". Geri alma durduruldu; hiçbir paket kaldırılmadı."
+        )
+
+    if deneme:
+        if satir_cb:
+            satir_cb("yardimci", f"[deneme] Kaldırılacak paketler: {', '.join(hedef)}")
+        return "atlandi", "deneme kipi"
+
+    oku_fd, yaz_fd = os.pipe()
+    komut = [
+        "apt-get",
+        "remove",
+        "-y",
+        "-o",
+        f"APT::Status-Fd={yaz_fd}",
+        "--",
+        *hedef,
+    ]
+    _apt_status_ile_calistir(
+        komut, yaz_fd, oku_fd, ilerleme_cb, satir_cb, zaman_asimi, "Paket kaldırma"
+    )
+    atlanan = len(paketler) - len(hedef)
+    ileti = f"{len(hedef)} paket kaldırıldı"
+    if atlanan:
+        ileti += f" ({atlanan} paket zaten yoktu)"
+    return "basarili", ileti

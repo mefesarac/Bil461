@@ -20,7 +20,7 @@ from pardus_ortam_kurucu.cekirdek.profil import profil_oku
 
 KOK = Path(__file__).resolve().parent.parent
 PROFILLER = sorted((KOK / "profiller").glob("*/profil.yaml"))
-BEKLENEN_PROFILLER = {"hastane", "ofis", "akilli-tahta"}
+BEKLENEN_PROFILLER = {"hastane", "ofis", "akilli-tahta", "okul-laboratuvari", "yazilim-gelistirme"}
 BETIKLER = sorted((KOK / "profiller").glob("*/betikler/*.sh")) + sorted(
     (KOK / "profiller").glob("*/dogrula.sh")
 )

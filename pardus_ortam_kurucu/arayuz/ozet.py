@@ -35,12 +35,25 @@ class Ozet:
         self.simge.set_from_icon_name(simge_sec(*adaylar), Gtk.IconSize.DIALOG)
         self.simge.set_pixel_size(48)
 
-    def doldur(self, takipci: KurulumTakipcisi) -> None:
+    def doldur(self, takipci: KurulumTakipcisi, geri_alma: bool = False) -> None:
         ozet = takipci.ozet
 
         if ozet.iptal:
             self._simgeyi_ata("dialog-information-symbolic", "dialog-information")
-            self.baslik.set_text(_("Kurulum iptal edildi"))
+            self.baslik.set_text(
+                _("Geri alma iptal edildi") if geri_alma else _("Kurulum iptal edildi")
+            )
+        elif geri_alma and ozet.tamam and ozet.deneme:
+            self._simgeyi_ata("emblem-ok-symbolic", "object-select-symbolic", "gtk-ok")
+            self.baslik.set_text(_("Geri alma denemesi tamamlandı; sistemde hiçbir şey değişmedi"))
+        elif geri_alma and ozet.tamam:
+            self._simgeyi_ata("emblem-ok-symbolic", "object-select-symbolic", "gtk-ok")
+            self.baslik.set_text(
+                _("{0} profilinin değişiklikleri geri alındı").format(takipci.plan.profil.ad)
+            )
+        elif geri_alma:
+            self._simgeyi_ata("dialog-error-symbolic", "dialog-error")
+            self.baslik.set_text(_("Geri alma tamamlanamadı"))
         elif ozet.tamam and ozet.deneme:
             self._simgeyi_ata("emblem-ok-symbolic", "object-select-symbolic", "gtk-ok")
             self.baslik.set_text(_("Deneme tamamlandı; sistemde hiçbir şey değişmedi"))
@@ -61,6 +74,10 @@ class Ozet:
         metin = "   ".join(satirlar)
         if ozet.hata_iletisi:
             metin += "\n" + _("Hata: {0}").format(ozet.hata_iletisi)
+        if ozet.oturum and ozet.tamam and not ozet.deneme and not geri_alma:
+            metin += "\n" + _(
+                "Bu kurulum menüdeki \"Geçmiş kurulumlar\" bölümünden geri alınabilir."
+            )
         if ozet.sahte:
             metin += "\n" + _(
                 "Yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; "

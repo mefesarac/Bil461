@@ -9,5 +9,5 @@ Bu paket üç katmandan oluşur:
 * ``cli``       – aynı çekirdeği kullanan komut satırı arayüzü
 """
 
-__surum__ = "0.3.0"
+__surum__ = "0.4.0"
 __version__ = __surum__

@@ -22,9 +22,19 @@ profiller/
     dogrula.sh              ← kurulumdan sonra her şeyin yerinde olduğunu denetler
 ```
 
-Uygulama profilleri şu dizinlerde arar: kurulu sistemde
-`/usr/share/pardus-ortam-kurucu/profiller/`, geliştirirken kaynak ağacındaki
-`profiller/`.
+Uygulama profilleri şu dizinlerde, bu sırayla arar (aynı kimlikte iki profil
+varsa önce bulunan kullanılır):
+
+| Dizin | Kim yazar | Not |
+|---|---|---|
+| kaynak ağacındaki `profiller/` | geliştirici | yalnızca kaynak ağacından çalışırken |
+| `/etc/pardus-ortam-kurucu/profiller/` | root (kurumun bilgi işlemi) | paket yapmadan kuruma özel profil eklemek için |
+| `/usr/share/pardus-ortam-kurucu/profiller/` | `.deb` paketi | hazır profiller |
+| `~/.local/share/pardus-ortam-kurucu/profiller/` | kullanıcı | **sistem dışı profil** (aşağıya bakın) |
+
+Profil klasör yerine tek bir dosya olarak da durabilir
+(`profiller/<kimlik>.yaml`). Bu biçim yalnızca paket içeren küçük profiller
+için uygundur; betik ve dosya içeren profiller kendi klasöründe durmalı.
 
 ## `profil.yaml` alanları
 
@@ -40,6 +50,7 @@ Uygulama profilleri şu dizinlerde arar: kurulu sistemde
 | `paketler` | hayır | eşleme | Kurulacak paketler. Aşağıya bakın. |
 | `dosyalar` | hayır | liste | Sisteme kopyalanacak dosyalar. Aşağıya bakın. |
 | `betikler` | hayır | eşleme | Çalıştırılacak betikler. Aşağıya bakın. |
+| `temel` | hayır | metin | Temel alınan profilin kimliği (ör. `ofis`). Aşağıya bakın. |
 | `kapali_lisansli` | hayır | liste | Kapalı lisanslı olduğu bilinen paketler. Bilinen kapalı lisanslı paketler (akia, oracle-java8-jre…) zaten otomatik işaretlenir; bu alan listede olmayanlar için. |
 
 Bunların dışında bir alan yazılırsa (ör. `paketlr`) profil **reddedilir**,
@@ -80,6 +91,8 @@ dosyalar:
 * Aynı hedefe iki dosya yazılamaz.
 * Hedefte dosya varsa üzerine yazılmadan önce
   `/var/backups/pardus-ortam-kurucu/<oturum>/` altına yedeklenir.
+* Kurulum geri alınırsa (`--geri-al`) dosya yedekten geri yüklenir; önceden
+  yoksa silinir. Kurulumdan sonra elle değiştirilmişse dokunulmaz.
 * İçeriği aynı olan dosya tekrar yazılmaz.
 
 ### `betikler`
@@ -95,6 +108,10 @@ betikler:
 Kurulum sırası: depo bileşenleri → `once` betikleri → paketler → dosyalar →
 `sonra` betikleri.
 
+Betiklerin etkisi geri almada otomatik geri alınamaz. Bu yüzden betikler
+mümkün olduğunca küçük tutulmalı; bir yapılandırma dosyası kopyalanarak
+yapılabilecek bir iş (geri alınabildiği için) `dosyalar` ile yapılmalı.
+
 Betik yazarken uyulması gereken kurallar:
 
 1. `#!/bin/sh` ile başlamalı ve `set -eu` içermeli. Böylece bir komut hata
@@ -109,6 +126,54 @@ Betik yazarken uyulması gereken kurallar:
    hata özet ekranında gösterilir.
 5. Gereken araç yoksa (ör. systemd çalışmıyorsa) hata vermek yerine
    açıklama yazıp 0 ile çıkmalı.
+
+### `temel`: başka bir profili temel alma
+
+Bir profil, başka bir profilin üzerine kurulabilir. Örneğin adliyedeki ofis
+bilgisayarları için:
+
+```yaml
+kimlik: adliye
+ad: Adliye Ofisi
+aciklama: Ofis profili + UYAP Doküman Editörü
+temel: ofis
+paketler:
+  zorunlu: [uyapeditor]
+```
+
+Birleştirme kuralları:
+
+* Zorunlu paketler, depo bileşenleri ve kapalı lisans işaretleri birleşir
+  (önce temelinkiler).
+* İsteğe bağlı gruplar birleşir; aynı kimlikli grup varsa yeni profilinki
+  geçerlidir (ör. temelde varsayılan gelen bir grubu kapatmak için).
+* Dosyalar birleşir; aynı hedefe iki dosya varsa yeni profilinki geçerlidir.
+* Betikler: önce temelin betikleri, sonra yeni profilinkiler.
+* Kimlik, ad ve açıklama yeni profilden; `simge` ve `pardus` yazılmamışsa
+  temelden gelir.
+
+Temel profil, profilin kendi dizininde ve sistem profil dizinlerinde aranır.
+Temel profil de başka bir profili temel alabilir (en fazla 5 düzey); döngü
+(`a → b → a`) hata verir.
+
+### Sistem dışı profiller
+
+Kullanıcının kendi dizinine koyduğu ya da arayüzde "Profil dosyası aç…" /
+komut satırında `--profil-dosyasi` ile seçtiği profiller **sistem dışı**
+sayılır:
+
+* Önizlemede ayrıca uyarı gösterilir, profil düğmesinde "sistem dışı profil"
+  yazar.
+* Yalnızca **paket** ve **depo bileşeni** içerebilir. Betik ya da dosya
+  içeriyorsa kurulum başlatılamaz. Bunun nedeni, betiklerin ve dosyaların
+  root olarak çalışıp sisteme yazılmasıdır: herhangi bir kullanıcının
+  yazabildiği bir dosya bu yetkiyi alamaz. Betik içeren bir profili kullanmak
+  için onu `/etc/pardus-ortam-kurucu/profiller/` altına (root'a ait olarak)
+  kopyalayın.
+* Yetkili yardımcı kullanıcının dosyasını kendisi açmaz: önizlemede onaylanan
+  içerik ona gönderilir ve orada baştan doğrulanır.
+* `temel:` ile sistem profillerinden birini temel alabilir; temelin
+  betikleri ve dosyaları (güvenilir dizinden geldikleri için) kullanılır.
 
 ### `dogrula.sh`
 
@@ -159,6 +224,8 @@ denetlenir (`testler/test_profiller.py`).
 | `hastane` | Poliklinik, kayıt, laboratuvar | Java 21, Java Web Start, kart okuyucu (`pcscd`), e-imza grubu (kapalı lisanslı), isteğe bağlı Java 8 / Java 11, etiket/barkod, uzaktan destek |
 | `ofis` | Belediye ve bakanlık ofisleri | LibreOffice + Türkçe, MS Office uyumlu yazı tipleri, yazıcı/tarayıcı, varsayılan uygulamalar, e-imza / VPN / etki alanı / UYAP / e-Beyanname grupları |
 | `akilli-tahta` | Okullardaki etkileşimli tahtalar | Ekran klavyesi, dokunmatik kalibrasyon, çizim, ekranın kararmaması; ETAP'ta ETA bileşenleri |
+| `okul-laboratuvari` | Okullardaki BT sınıfları | Thonny, Geany, LibreOffice, GIMP, Inkscape; Ebeveyn Denetimi (varsayılan), Epoptes öğrenci/öğretmen, Arduino, PictoBlox (kapalı lisanslı), eğitim yazılımları |
+| `yazilim-gelistirme` | Yazılım birimleri, üniversite laboratuvarları | Derleyiciler, Git, Python, Java (JDK + Maven), Node.js; VSCodium (varsayılan), NetBeans, Docker (soket etkinleştirilir) / Podman, DBeaver, Valgrind |
 
 ## Bilinen sınırlar
 

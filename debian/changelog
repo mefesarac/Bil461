@@ -1,3 +1,19 @@
+pardus-ortam-kurucu (0.4.0) yirmibes; urgency=medium
+
+  * Okul bilgisayar laboratuvarı ve yazılım geliştirme profilleri eklendi.
+  * Profiller "temel:" alanıyla başka bir profili temel alabiliyor (G-14).
+  * Sistem dışı profil dosyası yükleme: arayüzde "Profil dosyası aç…",
+    komut satırında --profil-dosyasi; ~/.local/share/pardus-ortam-kurucu/
+    profiller ve /etc/pardus-ortam-kurucu/profiller dizinleri (G-16).
+  * Oturum kaydı ve geri alma: kurulan paketler kaldırılır, değişen
+    dosyalar yedekten geri yüklenir; --gecmis, --geri-al ve arayüzde
+    "Geçmiş kurulumlar" (G-17).
+  * Hastane profilinde varsayılan Java'yı OpenJDK 21'de tutan betik (G-19).
+  * Aynı boyutlu ve aynı saniyede değişen dosyaların "aynı" sanılması
+    düzeltildi (filecmp önbelleği).
+
+ -- Mehmet Efe Saraç <mehmet.efe.sarac@ornek.invalid>  Wed, 02 Dec 2026 12:00:00 +0300
+
 pardus-ortam-kurucu (0.3.0) yirmibes; urgency=medium
 
   * İlk Debian/Pardus 25 paketi.

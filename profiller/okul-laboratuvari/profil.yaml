@@ -1,0 +1,57 @@
+# Okul bilgisayar laboratuvarı profili
+#
+# Okullardaki BT sınıfları (bilişim teknolojileri ve yazılım dersleri).
+# Öğrenci bilgisayarlarında programlama eğitimi araçları, ofis paketi ve
+# grafik/medya uygulamaları; isteğe bağlı olarak sınıf yönetimi (Epoptes),
+# robotik kodlama ve Pardus Ebeveyn Denetimi.
+#
+# Epoptes iki parçalıdır: öğretmen bilgisayarına "epoptes", öğrenci
+# bilgisayarlarına "epoptes-client" kurulur; bu yüzden ikisi ayrı grupta.
+#
+# Biçim: belgeler/profil-bicimi.md
+
+kimlik: okul-laboratuvari
+ad: Okul Bilgisayar Laboratuvarı
+aciklama: BT sınıfları için programlama eğitimi, ofis ve grafik araçları, sınıf yönetimi
+surum: 1
+pardus: ">=23.0"
+depo_bilesenleri: [main, contrib, non-free]
+
+paketler:
+  zorunlu:
+    # Programlama eğitimi
+    - thonny                  # yeni başlayanlar için Python geliştirme ortamı
+    - geany                   # hafif kod düzenleyici (C, Python, HTML…)
+    # Ofis paketi ve Türkçe yazım denetimi
+    - libreoffice
+    - libreoffice-l10n-tr
+    - hunspell-tr
+    # Grafik ve tarayıcı
+    - gimp
+    - inkscape
+    - firefox-esr
+
+  istege_bagli:
+    ebeveyn_denetimi:
+      aciklama: Pardus Ebeveyn Denetimi (öğrenci bilgisayarlarında içerik denetimi)
+      paketler: [pardus-parental-control]
+      varsayilan: true
+    ogrenci_istemcisi:
+      aciklama: "Öğrenci bilgisayarı: sınıf yönetimi istemcisi (Epoptes)"
+      paketler: [epoptes-client]
+    ogretmen_konsolu:
+      aciklama: "Öğretmen bilgisayarı: sınıf yönetimi konsolu (Epoptes)"
+      paketler: [epoptes]
+    ileri_programlama:
+      aciklama: C/C++ ve Arduino (Code::Blocks, Arduino IDE)
+      paketler: [codeblocks, arduino]
+    robotik:
+      aciklama: Blok tabanlı robotik kodlama (PictoBlox, kapalı lisanslı)
+      paketler: [pictoblox]
+    medya_egitim:
+      aciklama: Ses düzenleme ve küçük yaş eğitim yazılımları (Audacity, Tux Paint, KTurtle, GCompris)
+      paketler: [audacity, tuxpaint, kturtle, gcompris-qt]
+
+betikler:
+  once:
+    - betikler/00-depo-kontrol.sh

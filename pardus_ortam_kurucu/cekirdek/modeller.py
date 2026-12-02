@@ -89,6 +89,15 @@ class Profil:
     kapali_lisansli: frozenset[str] = frozenset()  # G-21
     kaynak_dizin: Path = Path(".")
     kullanici_profili: bool = False  # G-16: ek uyarı gösterilir
+    temel: str | None = None  # G-14: temel alınan profilin kimliği
+    #: Temel profillerin klasörleri. Temelden gelen dosya ve betik yolları
+    #: mutlak tutulur; yetkili yardımcı bunların yalnızca bu klasörlerde
+    #: durduğunu doğrular.
+    temel_dizinleri: tuple[Path, ...] = ()
+    #: Kullanıcı profilinin YAML'dan okunmuş hali (G-16). Yetkili yardımcı
+    #: kullanıcının dosyasını kendisi açmaz; önizlemede onaylanan içerik
+    #: bununla gönderilir ve yardımcıda yeniden doğrulanır.
+    ham_veri: dict | None = field(default=None, compare=False, hash=False, repr=False)
 
     def grup(self, kimlik: str) -> IstegeBagliGrup | None:
         for g in self.istege_bagli:

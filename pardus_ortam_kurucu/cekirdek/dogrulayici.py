@@ -46,6 +46,7 @@ UST_ALANLAR = (
     "dosyalar",
     "betikler",
     "kapali_lisansli",
+    "temel",
 )
 ZORUNLU_ALANLAR = ("kimlik", "ad")
 
@@ -276,6 +277,21 @@ class _Denetci:
         if self.klasor_adi and self.klasor_adi != kimlik:
             self.uyari("kimlik", f"'{kimlik}' bulunduğu klasörün adıyla ('{self.klasor_adi}') aynı değil")
 
+    def temel(self, veri: dict) -> None:
+        """``temel``: başka bir profili temel alma (G-14)."""
+        if "temel" not in veri or veri["temel"] is None:
+            return
+        temel = veri["temel"]
+        if not isinstance(temel, str) or not KIMLIK_DESENI.match(temel):
+            self.hata(
+                "temel",
+                f"'{temel}' geçerli bir profil kimliği değil "
+                "(küçük harf, rakam, '-' ve '_' kullanılabilir)",
+            )
+            return
+        if temel == veri.get("kimlik"):
+            self.hata("temel", "profil kendisini temel alamaz")
+
     def metin_alanlari(self, veri: dict) -> None:
         if "ad" in veri and (not isinstance(veri["ad"], str) or not veri["ad"].strip()):
             self.hata("ad", f"boş olmayan bir dize bekleniyordu, {_tur_adi(veri['ad'])} bulundu")
@@ -354,7 +370,7 @@ class _Denetci:
             if isinstance(govde, list):
                 govde = {"paketler": govde}
             if not isinstance(govde, dict):
-                self.hata(yer, f"grup bir paket listesi ya da 'paketler' alanı içeren bir eşleme olmalı")
+                self.hata(yer, "grup bir paket listesi ya da 'paketler' alanı içeren bir eşleme olmalı")
                 continue
             self._bilinmeyen_alanlar(govde, GRUP_ALANLARI, yer)
             if "paketler" not in govde:
@@ -430,7 +446,8 @@ class _Denetci:
         # Kapalı lisanslı paketler Pardus deposunun contrib / non-free
         # bileşenlerinde durur; ikisi de yazılmadıysa paketler depoda
         # bulunamayabilir (G-20).
-        if kapali and not {"contrib", "non-free"} & set(bilesenler):
+        # Temel profil varsa bileşenler oradan da gelebilir; burada bilinemez.
+        if kapali and not {"contrib", "non-free"} & set(bilesenler) and not veri.get("temel"):
             self.uyari(
                 "depo_bilesenleri",
                 f"kapalı lisanslı paketler var ({', '.join(sorted(kapali))}) ama "
@@ -452,6 +469,7 @@ def dogrula(
     if kok is None:
         return denetci.sonuc
     denetci.kimlik(kok)
+    denetci.temel(kok)
     denetci.metin_alanlari(kok)
     denetci.surumler(kok)
     bilesenler = denetci.depo_bilesenleri(kok)

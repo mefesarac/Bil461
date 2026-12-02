@@ -9,16 +9,22 @@ gereksinim: "arayüz kurulum sırasında donmamalı").
 from __future__ import annotations
 
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 
 import gi
 
 gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk  # noqa: E402
 
-from ..cekirdek.modeller import AdimDurumu, Plan  # noqa: E402
+from ..cekirdek.modeller import AdimDurumu, Plan, Profil  # noqa: E402
+from ..cekirdek.olaylar import Olay  # noqa: E402
+from ..cekirdek.oturumlar import OturumKaydi  # noqa: E402
 from ..cekirdek.takipci import KurulumTakipcisi  # noqa: E402
-from ..cekirdek.yardimci_istemci import YardimciHatasi, olaylari_akit  # noqa: E402
+from ..cekirdek.yardimci_istemci import (  # noqa: E402
+    YardimciHatasi,
+    geri_alma_olaylari,
+    olaylari_akit,
+)
 from ..i18n import _  # noqa: E402
 from .ogeler import adim_satiri  # noqa: E402
 
@@ -40,16 +46,36 @@ class Ilerleme:
 
         self.takipci: KurulumTakipcisi | None = None
         self._is_parcasi: threading.Thread | None = None
-        self._sahte: bool | None = None
 
     # -- başlatma --------------------------------------------------------
     def baslat(self, plan: Plan, sahte: bool | None = None) -> None:
         """Kurulumu başlatır. Arayüz iş parçacığından çağrılır."""
-        self.takipci = KurulumTakipcisi(plan)
-        self._sahte = sahte
-        self.baslik.set_text(
-            _("Deneme kipi sürüyor…") if plan.deneme else _("Kurulum sürüyor…")
+        self._baslat(
+            KurulumTakipcisi(plan),
+            lambda: olaylari_akit(plan, sahte=sahte),
+            _("Deneme kipi sürüyor…") if plan.deneme else _("Kurulum sürüyor…"),
         )
+
+    def geri_almayi_baslat(
+        self, kayit: OturumKaydi, deneme: bool, sahte: bool | None = None
+    ) -> None:
+        """Bir oturumun geri alınmasını başlatır (G-17)."""
+        plan = Plan(profil=Profil(kimlik=kayit.profil, ad=kayit.profil_adi), deneme=deneme)
+        self._baslat(
+            KurulumTakipcisi(plan, adimlar=kayit.geri_alma_adimlari()),
+            lambda: geri_alma_olaylari(kayit, deneme=deneme, sahte=sahte),
+            _("Geri alma sürüyor…"),
+        )
+
+    def _baslat(
+        self,
+        takipci: KurulumTakipcisi,
+        uretec: Callable[[], Iterator[Olay]],
+        baslik: str,
+    ) -> None:
+        plan = takipci.plan
+        self.takipci = takipci
+        self.baslik.set_text(baslik)
         self.durum.set_text(
             _("Ne yapılacağı hesaplanıyor…")
             if plan.deneme
@@ -61,18 +87,16 @@ class Ilerleme:
         self._adimlari_ciz()
 
         self._is_parcasi = threading.Thread(
-            target=self._okuma_dongusu, args=(plan,), daemon=True
+            target=self._okuma_dongusu, args=(uretec,), daemon=True
         )
         self._is_parcasi.start()
 
     # -- ayrı iş parçacığı ----------------------------------------------
-    def _okuma_dongusu(self, plan: Plan) -> None:
+    def _okuma_dongusu(self, uretec: Callable[[], Iterator[Olay]]) -> None:
         try:
-            for olay in olaylari_akit(plan, sahte=self._sahte):
+            for olay in uretec():
                 GLib.idle_add(self._olayi_isle, olay)
         except YardimciHatasi as hata:
-            from ..cekirdek.olaylar import Olay
-
             GLib.idle_add(self._olayi_isle, Olay("hata", {"ileti": str(hata)}))
             GLib.idle_add(
                 self._olayi_isle,

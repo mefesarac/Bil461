@@ -13,3 +13,5 @@ pardus_ortam_kurucu/arayuz/ozet.py
 pardus_ortam_kurucu/arayuz/pencere.py
 pardus_ortam_kurucu/arayuz/profil_listesi.py
 pardus_ortam_kurucu/arayuz/uygulama.py
+pardus_ortam_kurucu/cekirdek/oturumlar.py
+pardus_ortam_kurucu/arayuz/gecmis.py

@@ -149,6 +149,17 @@
                   </packing>
                 </child>
                 <child>
+                  <object class="GtkButton" id="profil_dosyasi_dugmesi">
+                    <property name="visible">True</property>
+                    <property name="can-focus">True</property>
+                    <property name="label" translatable="yes">Profil dosyası aç…</property>
+                    <property name="tooltip-text" translatable="yes">Sistem dışı bir profil dosyasını (.yaml) önizleyin</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                  </packing>
+                </child>
+                <child>
                   <object class="GtkButton" id="yenile_dugmesi">
                     <property name="visible">True</property>
                     <property name="can-focus">True</property>

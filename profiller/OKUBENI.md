@@ -1,8 +1,8 @@
 # profiller/
 
 Pardus Ortam Kurucu ile gelen kullanım alanı profilleri: `hastane`, `ofis`,
-`akilli-tahta`. Her klasörde profilin tarifi (`profil.yaml`), kurulum
-betikleri (`betikler/`), sisteme kopyalanacak dosyalar (`dosyalar/`) ve
+`akilli-tahta`, `okul-laboratuvari`, `yazilim-gelistirme`. Her klasörde
+profilin tarifi (`profil.yaml`), kurulum betikleri (`betikler/`), sisteme kopyalanacak dosyalar (`dosyalar/`) ve
 kurulumdan sonra çalıştırılan doğrulama betiği (`dogrula.sh`) var.
 
 Profil biçimi, betik yazma kuralları ve yeni profil ekleme:

@@ -8,6 +8,9 @@ satırından" senaryosu iki ayrı kod yolu olmadan karşılanıyor.
     pardus-ortam-kurucu --listele
     pardus-ortam-kurucu --profil hastane --deneme
     pardus-ortam-kurucu --profil hastane --grup eski_java --evet
+    pardus-ortam-kurucu --profil-dosyasi ~/benim-profilim.yaml --plan-goster
+    pardus-ortam-kurucu --gecmis
+    pardus-ortam-kurucu --geri-al 2026-12-02-103000-hastane
 """
 
 from __future__ import annotations
@@ -15,12 +18,15 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from pathlib import Path
 
 from . import __surum__
 from .cekirdek import ProfilHatasi, plan_olustur, profil_bul, profilleri_yukle
-from .cekirdek.modeller import AdimDurumu, Plan
+from .cekirdek.modeller import AdimDurumu, Plan, Profil
+from .cekirdek.oturumlar import OturumKaydi, kayit_oku, oturumlari_listele
+from .cekirdek.profil import kullanici_profili_oku
 from .cekirdek.takipci import KurulumTakipcisi
-from .cekirdek.yardimci_istemci import YardimciHatasi, olaylari_akit
+from .cekirdek.yardimci_istemci import YardimciHatasi, geri_alma_olaylari, olaylari_akit
 from .i18n import _, cevirileri_baslat
 
 # --- küçük biçimlendirme yardımcıları -----------------------------------
@@ -140,11 +146,14 @@ def plani_yaz(plan: Plan) -> None:
 
 def kurulumu_yurut(plan: Plan, sahte: bool | None = None) -> int:
     """Yardımcıyı çalıştırır, ilerlemeyi ve özeti yazar (G-05, G-09)."""
-    takipci = KurulumTakipcisi(plan)
     print()
     print(_baslik(_("Kurulum başlıyor…")))
+    return _olaylari_yaz(KurulumTakipcisi(plan), olaylari_akit(plan, sahte=sahte))
+
+
+def _olaylari_yaz(takipci: KurulumTakipcisi, olaylar) -> int:
     try:
-        for olay in olaylari_akit(plan, sahte=sahte):
+        for olay in olaylar:
             onceki = takipci.etkin_adim
             takipci.isle(olay)
             if olay.tur == "adim_basladi" and takipci.etkin_adim is not None:
@@ -193,6 +202,86 @@ def ozeti_yaz(takipci: KurulumTakipcisi) -> None:
         )
     if ozet.hata_iletisi:
         print(_renk(_("Hata: ") + ozet.hata_iletisi, "31"))
+    if ozet.oturum and ozet.tamam and not ozet.deneme and not ozet.sahte:
+        print(_("Geri almak için: pardus-ortam-kurucu --geri-al {0}").format(ozet.oturum))
+
+
+# --- geçmiş ve geri alma (G-17) -----------------------------------------
+
+
+def gecmisi_listele() -> int:
+    kayitlar = oturumlari_listele()
+    if not kayitlar:
+        print(_("Kayıtlı kurulum oturumu yok."))
+        return 0
+    for kayit in kayitlar:
+        if kayit.geri_alindi:
+            durum = _("geri alındı")
+        elif kayit.durum == "basarili":
+            durum = _("başarılı")
+        elif kayit.durum == "basarisiz":
+            durum = _("başarısız")
+        else:
+            durum = _("yarım kaldı")
+        print(
+            f"{kayit.oturum}  {kayit.zaman_metni}  {kayit.profil_adi}  [{durum}]  "
+            + _("{0} paket, {1} dosya").format(
+                len(kayit.kurulan_paketler), len(kayit.dosyalar) + len(kayit.depo_dosyalari)
+            )
+        )
+    return 0
+
+
+def geri_alma_plani_yaz(kayit: OturumKaydi, deneme: bool) -> None:
+    print(_baslik(_("Geri alma: {0} ({1})").format(kayit.profil_adi, kayit.zaman_metni)))
+    if deneme:
+        print(_("DENEME KİPİ: sistemde hiçbir değişiklik yapılmayacak."))
+    if kayit.kurulan_paketler:
+        print(_baslik(_("Kaldırılacak paketler ({0})").format(len(kayit.kurulan_paketler))))
+        print("  " + ", ".join(kayit.kurulan_paketler))
+    for dosya in [*kayit.dosyalar, *kayit.depo_dosyalari]:
+        ne = _("yedekten geri yüklenecek") if dosya.yedek else _("silinecek")
+        print(f"  {dosya.hedef} ({ne})")
+    if kayit.betikler:
+        print(
+            _renk(
+                _("UYARI: betiklerin yaptığı değişiklikler otomatik geri alınmaz: ")
+                + ", ".join(kayit.betikler),
+                "33",
+            )
+        )
+    print(_("Kurulumdan sonra elle değiştirilen dosyalara dokunulmaz."))
+
+
+def geri_al(oturum: str, deneme: bool, evet: bool, sahte: bool | None) -> int:
+    try:
+        kayit = kayit_oku(oturum)
+    except ValueError as hata:
+        print(_("HATA: ") + str(hata), file=sys.stderr)
+        return 2
+    except OSError:
+        print(_("HATA: oturum kaydı bulunamadı: {0}").format(oturum), file=sys.stderr)
+        return 2
+    if kayit.geri_alindi:
+        print(_("Bu oturum zaten geri alınmış."), file=sys.stderr)
+        return 2
+    if not kayit.geri_alinabilir:
+        print(_("Bu oturumda geri alınacak bir değişiklik yok."))
+        return 0
+    geri_alma_plani_yaz(kayit, deneme)
+    if not deneme and not evet:
+        try:
+            yanit = input(_("Geri alma başlatılsın mı? [e/H] "))
+        except (EOFError, KeyboardInterrupt):
+            yanit = ""
+        if yanit.strip().lower() not in ("e", "evet", "y", "yes"):
+            print(_("İptal edildi; sistemde hiçbir değişiklik yapılmadı."))
+            return 4
+    plan = Plan(profil=Profil(kimlik=kayit.profil, ad=kayit.profil_adi), deneme=deneme)
+    takipci = KurulumTakipcisi(plan, adimlar=kayit.geri_alma_adimlari())
+    print()
+    print(_baslik(_("Geri alma başlıyor…")))
+    return _olaylari_yaz(takipci, geri_alma_olaylari(kayit, deneme=deneme, sahte=sahte))
 
 
 def _onay_al(plan: Plan) -> bool:
@@ -221,6 +310,19 @@ def ayristirici_olustur() -> argparse.ArgumentParser:
     )
     ayristirici.add_argument(
         "--profil", "-p", metavar=_("KİMLİK"), help=_("kurulacak profilin kimliği")
+    )
+    ayristirici.add_argument(
+        "--profil-dosyasi",
+        metavar=_("YOL"),
+        help=_("sistem dışı bir profil dosyasını (.yaml) kullanır"),
+    )
+    ayristirici.add_argument(
+        "--gecmis", action="store_true", help=_("önceki kurulum oturumlarını listeler")
+    )
+    ayristirici.add_argument(
+        "--geri-al",
+        metavar=_("OTURUM"),
+        help=_("bir kurulum oturumunun değişikliklerini geri alır"),
     )
     ayristirici.add_argument(
         "--grup",
@@ -272,15 +374,26 @@ def main(argumanlar: list[str] | None = None) -> int:
     ayristirici = ayristirici_olustur()
     secenekler = ayristirici.parse_args(ham)
 
+    sahte = True if secenekler.sahte_yardimci else None
+
     if secenekler.listele:
         return profilleri_listele()
 
-    if not secenekler.profil:
+    if secenekler.gecmis:
+        return gecmisi_listele()
+
+    if secenekler.geri_al:
+        return geri_al(secenekler.geri_al, secenekler.deneme, secenekler.evet, sahte)
+
+    if not secenekler.profil and not secenekler.profil_dosyasi:
         ayristirici.print_help()
         return 2
 
     try:
-        profil = profil_bul(secenekler.profil)
+        if secenekler.profil_dosyasi:
+            profil = kullanici_profili_oku(Path(secenekler.profil_dosyasi).expanduser())
+        else:
+            profil = profil_bul(secenekler.profil)
     except ProfilHatasi as hata:
         print(_("HATA: ") + str(hata), file=sys.stderr)
         return 2
@@ -319,7 +432,6 @@ def main(argumanlar: list[str] | None = None) -> int:
         print(_("İptal edildi; sistemde hiçbir değişiklik yapılmadı."))
         return 4
 
-    sahte = True if secenekler.sahte_yardimci else None
     return kurulumu_yurut(plan, sahte=sahte)
 
 

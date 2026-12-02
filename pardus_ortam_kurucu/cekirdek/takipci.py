@@ -30,6 +30,7 @@ class Ozet:
     sahte: bool = False
     iptal: bool = False
     hata_iletisi: str = ""
+    oturum: str | None = None  # G-17: geri alma için oturum kimliği
 
     @property
     def tamam(self) -> bool:
@@ -128,6 +129,8 @@ class KurulumTakipcisi:
         elif olay.tur == "bitti":
             if olay.veri.get("gunluk"):
                 self.ozet.gunluk = str(olay.veri["gunluk"])
+            if olay.veri.get("oturum"):
+                self.ozet.oturum = str(olay.veri["oturum"])
             if olay.durum == "iptal":
                 self.ozet.iptal = True
             elif olay.durum == "basarisiz" and olay.ileti:

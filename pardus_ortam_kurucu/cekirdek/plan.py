@@ -6,7 +6,6 @@ Değiştiren her şey yetkili yardımcıda (Mahmut).
 
 from __future__ import annotations
 
-import filecmp
 import os
 import shutil
 import socket
@@ -14,6 +13,7 @@ import subprocess
 from pathlib import Path
 
 from ..i18n import _
+from .dosya_araclari import icerik_ayni
 from .modeller import (
     AdimTuru,
     BetikAdimi,
@@ -36,7 +36,7 @@ def _dosya_degisimi(profil: Profil, kaynak: str, hedef: str) -> DosyaDegisimi:
     ayni = False
     if hedef_var and kaynak_yolu.is_file():
         try:
-            ayni = filecmp.cmp(kaynak_yolu, hedef_yolu, shallow=False)
+            ayni = icerik_ayni(kaynak_yolu, hedef_yolu)
         except OSError:
             ayni = False
     return DosyaDegisimi(
@@ -247,6 +247,23 @@ def onkosullari_kontrol_et(plan: Plan) -> list[OnkosulSonucu]:
             engelleyici=not plan.deneme,
         )
     )
+
+    ham = plan.profil.ham_veri or {}
+    if plan.profil.kullanici_profili and (ham.get("dosyalar") or ham.get("betikler")):
+        # G-16: sistem dışı profil root olarak betik çalıştıramaz, dosya
+        # yazamaz; yetkili yardımcı bunu zaten reddeder, burada önceden söylenir.
+        sonuclar.append(
+            OnkosulSonucu(
+                kimlik="kullanici_profili",
+                baslik=_("Sistem dışı profil"),
+                gecti=False,
+                ileti=_(
+                    "Betik ya da dosya içeren profiller yalnızca "
+                    "/etc/pardus-ortam-kurucu/profiller/ altından uygulanabilir"
+                ),
+                engelleyici=True,
+            )
+        )
 
     eksik = plan.bulunamayan_paketler
     sonuclar.append(

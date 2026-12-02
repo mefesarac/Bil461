@@ -19,6 +19,7 @@ if (_KOK / "pardus_ortam_kurucu" / "__init__.py").is_file():
 CLI_SECENEKLERI = {
     "--listele", "-l", "--profil", "-p", "--deneme", "-n", "--evet", "-y",
     "--plan-goster", "--grup", "-g", "--surum", "-V", "--help", "-h",
+    "--profil-dosyasi", "--gecmis", "--geri-al",
 }
 
 

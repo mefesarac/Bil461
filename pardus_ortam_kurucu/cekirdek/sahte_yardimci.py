@@ -15,6 +15,7 @@ from collections.abc import Iterator
 
 from .modeller import AdimTuru, Plan
 from .olaylar import Olay
+from .oturumlar import OturumKaydi
 
 #: Benzetimde her adım arasında beklenecek süre (saniye).
 #: Testlerde ve hızlı denemelerde POK_SAHTE_GECIKME=0 ile sıfırlanabilir.
@@ -93,3 +94,27 @@ def sahte_olaylar(plan: Plan, gecikme: float | None = None) -> Iterator[Olay]:
             "ozet": {"toplam": len(adimlar), "deneme": plan.deneme},
         },
     )
+
+
+def sahte_geri_alma_olaylari(
+    kayit: OturumKaydi, deneme: bool = False, gecikme: float | None = None
+) -> Iterator[Olay]:
+    """Geri almanın benzetimi (G-17); sistemde hiçbir şey değiştirmez."""
+    gecikme = GECIKME if gecikme is None else gecikme
+    adimlar = kayit.geri_alma_adimlari()
+    gunluk = "/tmp/pardus-ortam-kurucu-geri-alma-benzetim.log"
+    yield Olay(
+        "baslangic",
+        {"gunluk": gunluk, "adim_sayisi": len(adimlar), "sahte": True, "deneme": deneme},
+    )
+    for adim in adimlar:
+        yield Olay(
+            "adim_basladi",
+            {"kimlik": adim.kimlik, "tur": adim.tur.value, "baslik": adim.baslik,
+             "ayrinti": adim.ayrinti},
+        )
+        _bekle(gecikme)
+        durum = "atlandi" if deneme else "basarili"
+        yield Olay("adim_bitti", {"kimlik": adim.kimlik, "durum": durum,
+                                  "ileti": "deneme kipi" if deneme else ""})
+    yield Olay("bitti", {"durum": "basarili", "gunluk": gunluk, "oturum": kayit.oturum})

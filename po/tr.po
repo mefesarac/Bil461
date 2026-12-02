@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pardus-ortam-kurucu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 11:26+0300\n"
+"POT-Creation-Date: 2026-12-02 11:02+0300\n"
 "PO-Revision-Date: 2026-11-22 11:23\n"
 "Last-Translator: Mehmet Efe Saraç\n"
 "Language-Team: Türkçe\n"
@@ -18,20 +18,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: pardus_ortam_kurucu/cekirdek/modeller.py:189
+#: pardus_ortam_kurucu/cekirdek/modeller.py:198
 msgid "Depo bileşeni açılıyor"
 msgstr "Depo bileşeni açılıyor"
 
-#: pardus_ortam_kurucu/cekirdek/modeller.py:194
-#: pardus_ortam_kurucu/cekirdek/modeller.py:212
+#: pardus_ortam_kurucu/cekirdek/modeller.py:203 pardus_ortam_kurucu/cekirdek/modeller.py:221
 msgid "Betik"
 msgstr "Betik"
 
-#: pardus_ortam_kurucu/cekirdek/modeller.py:201
+#: pardus_ortam_kurucu/cekirdek/modeller.py:210
 msgid "Paketler kuruluyor"
 msgstr "Paketler kuruluyor"
 
-#: pardus_ortam_kurucu/cekirdek/modeller.py:207
+#: pardus_ortam_kurucu/cekirdek/modeller.py:216
 msgid "Dosya"
 msgstr "Dosya"
 
@@ -92,225 +91,325 @@ msgstr "Paket yöneticisi"
 msgid "Başka bir paket işlemi sürüyor; bitmesini bekleyin"
 msgstr "Başka bir paket işlemi sürüyor; bitmesini bekleyin"
 
-#: pardus_ortam_kurucu/cekirdek/plan.py:255
+#: pardus_ortam_kurucu/cekirdek/plan.py:258
+msgid "Sistem dışı profil"
+msgstr "Sistem dışı profil"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:261
+msgid "Betik ya da dosya içeren profiller yalnızca /etc/pardus-ortam-kurucu/profiller/ altından uygulanabilir"
+msgstr "Betik ya da dosya içeren profiller yalnızca /etc/pardus-ortam-kurucu/profiller/ altından uygulanabilir"
+
+#: pardus_ortam_kurucu/cekirdek/plan.py:272
 msgid "Paketlerin depoda bulunması"
 msgstr "Paketlerin depoda bulunması"
 
-#: pardus_ortam_kurucu/cekirdek/plan.py:258
+#: pardus_ortam_kurucu/cekirdek/plan.py:275
 #, python-brace-format
 msgid "Depoda bulunamayan paketler: {0}"
 msgstr "Depoda bulunamayan paketler: {0}"
 
-#: pardus_ortam_kurucu/cli.py:59
+#: pardus_ortam_kurucu/cli.py:65
 msgid "Hiç profil bulunamadı."
 msgstr "Hiç profil bulunamadı."
 
-#: pardus_ortam_kurucu/cli.py:67
+#: pardus_ortam_kurucu/cli.py:73
 #, python-brace-format
 msgid "UYARI: {0} okunamadı: {1}"
 msgstr "UYARI: {0} okunamadı: {1}"
 
-#: pardus_ortam_kurucu/cli.py:80
+#: pardus_ortam_kurucu/cli.py:86 pardus_ortam_kurucu/cli.py:238
 msgid "DENEME KİPİ: sistemde hiçbir değişiklik yapılmayacak."
 msgstr "DENEME KİPİ: sistemde hiçbir değişiklik yapılmayacak."
 
-#: pardus_ortam_kurucu/cli.py:84 pardus_ortam_kurucu/arayuz/onizleme.py:106
+#: pardus_ortam_kurucu/cli.py:90 pardus_ortam_kurucu/arayuz/onizleme.py:108
 #, python-brace-format
 msgid "Kurulacak paketler ({0})"
 msgstr "Kurulacak paketler ({0})"
 
-#: pardus_ortam_kurucu/cli.py:88 pardus_ortam_kurucu/arayuz/onizleme.py:114
+#: pardus_ortam_kurucu/cli.py:94 pardus_ortam_kurucu/arayuz/onizleme.py:116
 msgid "kapalı lisans"
 msgstr "kapalı lisans"
 
-#: pardus_ortam_kurucu/cli.py:90 pardus_ortam_kurucu/arayuz/onizleme.py:116
+#: pardus_ortam_kurucu/cli.py:96 pardus_ortam_kurucu/arayuz/onizleme.py:118
 #, python-brace-format
 msgid "grup: {0}"
 msgstr "grup: {0}"
 
-#: pardus_ortam_kurucu/cli.py:94
+#: pardus_ortam_kurucu/cli.py:100
 msgid "  (yok)"
 msgstr "  (yok)"
 
-#: pardus_ortam_kurucu/cli.py:99 pardus_ortam_kurucu/arayuz/onizleme.py:132
+#: pardus_ortam_kurucu/cli.py:105 pardus_ortam_kurucu/arayuz/onizleme.py:136
 #, python-brace-format
 msgid "Zaten kurulu ({0})"
 msgstr "Zaten kurulu ({0})"
 
-#: pardus_ortam_kurucu/cli.py:105 pardus_ortam_kurucu/arayuz/onizleme.py:141
+#: pardus_ortam_kurucu/cli.py:111 pardus_ortam_kurucu/arayuz/onizleme.py:145
 #, python-brace-format
 msgid "Depoda bulunamayan ({0})"
 msgstr "Depoda bulunamayan ({0})"
 
-#: pardus_ortam_kurucu/cli.py:110 pardus_ortam_kurucu/arayuz/onizleme.py:189
+#: pardus_ortam_kurucu/cli.py:116 pardus_ortam_kurucu/arayuz/onizleme.py:198
 msgid "Açılacak depo bileşenleri"
 msgstr "Açılacak depo bileşenleri"
 
-#: pardus_ortam_kurucu/cli.py:116
+#: pardus_ortam_kurucu/cli.py:122
 #, python-brace-format
 msgid "Değişecek dosyalar ({0})"
 msgstr "Değişecek dosyalar ({0})"
 
-#: pardus_ortam_kurucu/cli.py:118
+#: pardus_ortam_kurucu/cli.py:124
 msgid " (eski hali yedeklenecek)"
 msgstr " (eski hali yedeklenecek)"
 
-#: pardus_ortam_kurucu/cli.py:123 pardus_ortam_kurucu/arayuz/onizleme.py:222
+#: pardus_ortam_kurucu/cli.py:129 pardus_ortam_kurucu/arayuz/onizleme.py:237
 #, python-brace-format
 msgid "Çalışacak betikler ({0})"
 msgstr "Çalışacak betikler ({0})"
 
-#: pardus_ortam_kurucu/cli.py:125
+#: pardus_ortam_kurucu/cli.py:131
 msgid "önce"
 msgstr "önce"
 
-#: pardus_ortam_kurucu/cli.py:125
+#: pardus_ortam_kurucu/cli.py:131
 msgid "sonra"
 msgstr "sonra"
 
-#: pardus_ortam_kurucu/cli.py:129 pardus_ortam_kurucu/arayuz/onizleme.py:91
+#: pardus_ortam_kurucu/cli.py:135 pardus_ortam_kurucu/arayuz/onizleme.py:91
 msgid "Ön koşullar"
 msgstr "Ön koşullar"
 
-#: pardus_ortam_kurucu/cli.py:138
+#: pardus_ortam_kurucu/cli.py:144
 msgid "UYARI: "
 msgstr "UYARI: "
 
-#: pardus_ortam_kurucu/cli.py:145
+#: pardus_ortam_kurucu/cli.py:150
 msgid "Kurulum başlıyor…"
 msgstr "Kurulum başlıyor…"
 
-#: pardus_ortam_kurucu/cli.py:160 pardus_ortam_kurucu/cli.py:162
-#: pardus_ortam_kurucu/cli.py:285 pardus_ortam_kurucu/arayuz/ilerleme.py:109
+#: pardus_ortam_kurucu/cli.py:169 pardus_ortam_kurucu/cli.py:171 pardus_ortam_kurucu/cli.py:260 pardus_ortam_kurucu/cli.py:398 pardus_ortam_kurucu/arayuz/ilerleme.py:133
 msgid "HATA: "
 msgstr "HATA: "
 
-#: pardus_ortam_kurucu/cli.py:174 pardus_ortam_kurucu/arayuz/pencere.py:103
+#: pardus_ortam_kurucu/cli.py:183 pardus_ortam_kurucu/arayuz/pencere.py:120
 msgid "Özet"
 msgstr "Özet"
 
-#: pardus_ortam_kurucu/cli.py:180
+#: pardus_ortam_kurucu/cli.py:189
 #, python-brace-format
 msgid "Başarılı: {0}   Atlanan: {1}   Başarısız: {2}"
 msgstr "Başarılı: {0}   Atlanan: {1}   Başarısız: {2}"
 
-#: pardus_ortam_kurucu/cli.py:185 pardus_ortam_kurucu/arayuz/ozet.py:79
+#: pardus_ortam_kurucu/cli.py:194 pardus_ortam_kurucu/arayuz/ozet.py:96
 #, python-brace-format
 msgid "Günlük: {0}"
 msgstr "Günlük: {0}"
 
-#: pardus_ortam_kurucu/cli.py:189
+#: pardus_ortam_kurucu/cli.py:198
 msgid "NOT: yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; sistemde değişiklik yapılmadı."
 msgstr "NOT: yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; sistemde değişiklik yapılmadı."
 
-#: pardus_ortam_kurucu/cli.py:195
+#: pardus_ortam_kurucu/cli.py:204
 msgid "Hata: "
 msgstr "Hata: "
 
-#: pardus_ortam_kurucu/cli.py:202
+#: pardus_ortam_kurucu/cli.py:206
+#, python-brace-format
+msgid "Geri almak için: pardus-ortam-kurucu --geri-al {0}"
+msgstr "Geri almak için: pardus-ortam-kurucu --geri-al {0}"
+
+#: pardus_ortam_kurucu/cli.py:215 pardus_ortam_kurucu/arayuz/gecmis.py:73
+msgid "Kayıtlı kurulum oturumu yok."
+msgstr "Kayıtlı kurulum oturumu yok."
+
+#: pardus_ortam_kurucu/cli.py:219 pardus_ortam_kurucu/arayuz/gecmis.py:22
+msgid "geri alındı"
+msgstr "geri alındı"
+
+#: pardus_ortam_kurucu/cli.py:221 pardus_ortam_kurucu/arayuz/ogeler.py:47 pardus_ortam_kurucu/arayuz/gecmis.py:24
+msgid "başarılı"
+msgstr "başarılı"
+
+#: pardus_ortam_kurucu/cli.py:223 pardus_ortam_kurucu/arayuz/ogeler.py:49 pardus_ortam_kurucu/arayuz/gecmis.py:25
+msgid "başarısız"
+msgstr "başarısız"
+
+#: pardus_ortam_kurucu/cli.py:225 pardus_ortam_kurucu/arayuz/gecmis.py:26
+msgid "yarım kaldı"
+msgstr "yarım kaldı"
+
+#: pardus_ortam_kurucu/cli.py:228
+#, python-brace-format
+msgid "{0} paket, {1} dosya"
+msgstr "{0} paket, {1} dosya"
+
+#: pardus_ortam_kurucu/cli.py:236
+#, python-brace-format
+msgid "Geri alma: {0} ({1})"
+msgstr "Geri alma: {0} ({1})"
+
+#: pardus_ortam_kurucu/cli.py:240
+#, python-brace-format
+msgid "Kaldırılacak paketler ({0})"
+msgstr "Kaldırılacak paketler ({0})"
+
+#: pardus_ortam_kurucu/cli.py:243 pardus_ortam_kurucu/arayuz/gecmis.py:134
+msgid "yedekten geri yüklenecek"
+msgstr "yedekten geri yüklenecek"
+
+#: pardus_ortam_kurucu/cli.py:243 pardus_ortam_kurucu/arayuz/gecmis.py:134
+msgid "silinecek"
+msgstr "silinecek"
+
+#: pardus_ortam_kurucu/cli.py:248
+msgid "UYARI: betiklerin yaptığı değişiklikler otomatik geri alınmaz: "
+msgstr "UYARI: betiklerin yaptığı değişiklikler otomatik geri alınmaz: "
+
+#: pardus_ortam_kurucu/cli.py:253
+msgid "Kurulumdan sonra elle değiştirilen dosyalara dokunulmaz."
+msgstr "Kurulumdan sonra elle değiştirilen dosyalara dokunulmaz."
+
+#: pardus_ortam_kurucu/cli.py:263
+#, python-brace-format
+msgid "HATA: oturum kaydı bulunamadı: {0}"
+msgstr "HATA: oturum kaydı bulunamadı: {0}"
+
+#: pardus_ortam_kurucu/cli.py:266 pardus_ortam_kurucu/arayuz/gecmis.py:108
+msgid "Bu oturum zaten geri alınmış."
+msgstr "Bu oturum zaten geri alınmış."
+
+#: pardus_ortam_kurucu/cli.py:269 pardus_ortam_kurucu/arayuz/gecmis.py:110
+msgid "Bu oturumda geri alınacak bir değişiklik yok."
+msgstr "Bu oturumda geri alınacak bir değişiklik yok."
+
+#: pardus_ortam_kurucu/cli.py:274
+msgid "Geri alma başlatılsın mı? [e/H] "
+msgstr "Geri alma başlatılsın mı? [e/H] "
+
+#: pardus_ortam_kurucu/cli.py:278 pardus_ortam_kurucu/cli.py:432
+msgid "İptal edildi; sistemde hiçbir değişiklik yapılmadı."
+msgstr "İptal edildi; sistemde hiçbir değişiklik yapılmadı."
+
+#: pardus_ortam_kurucu/cli.py:283
+msgid "Geri alma başlıyor…"
+msgstr "Geri alma başlıyor…"
+
+#: pardus_ortam_kurucu/cli.py:291
 msgid "Kuruluma devam edilsin mi? [e/H] "
 msgstr "Kuruluma devam edilsin mi? [e/H] "
 
-#: pardus_ortam_kurucu/cli.py:217
+#: pardus_ortam_kurucu/cli.py:306
 msgid "Kullanım alanına göre paket ve yapılandırma kurulumu."
 msgstr "Kullanım alanına göre paket ve yapılandırma kurulumu."
 
-#: pardus_ortam_kurucu/cli.py:220
+#: pardus_ortam_kurucu/cli.py:309
 msgid "tanımlı profilleri listeler"
 msgstr "tanımlı profilleri listeler"
 
-#: pardus_ortam_kurucu/cli.py:223 pardus_ortam_kurucu/cli.py:230
+#: pardus_ortam_kurucu/cli.py:312 pardus_ortam_kurucu/cli.py:332
 msgid "KİMLİK"
 msgstr "KİMLİK"
 
-#: pardus_ortam_kurucu/cli.py:223
+#: pardus_ortam_kurucu/cli.py:312
 msgid "kurulacak profilin kimliği"
 msgstr "kurulacak profilin kimliği"
 
-#: pardus_ortam_kurucu/cli.py:231
+#: pardus_ortam_kurucu/cli.py:316
+msgid "YOL"
+msgstr "YOL"
+
+#: pardus_ortam_kurucu/cli.py:317
+msgid "sistem dışı bir profil dosyasını (.yaml) kullanır"
+msgstr "sistem dışı bir profil dosyasını (.yaml) kullanır"
+
+#: pardus_ortam_kurucu/cli.py:320
+msgid "önceki kurulum oturumlarını listeler"
+msgstr "önceki kurulum oturumlarını listeler"
+
+#: pardus_ortam_kurucu/cli.py:324
+msgid "OTURUM"
+msgstr "OTURUM"
+
+#: pardus_ortam_kurucu/cli.py:325
+msgid "bir kurulum oturumunun değişikliklerini geri alır"
+msgstr "bir kurulum oturumunun değişikliklerini geri alır"
+
+#: pardus_ortam_kurucu/cli.py:333
 msgid "isteğe bağlı paket grubunu seçer (birden fazla kez verilebilir)"
 msgstr "isteğe bağlı paket grubunu seçer (birden fazla kez verilebilir)"
 
-#: pardus_ortam_kurucu/cli.py:237
+#: pardus_ortam_kurucu/cli.py:339
 msgid "hiçbir şey kurmadan ne yapılacağını gösterir"
 msgstr "hiçbir şey kurmadan ne yapılacağını gösterir"
 
-#: pardus_ortam_kurucu/cli.py:240
+#: pardus_ortam_kurucu/cli.py:342
 msgid "onay sormaz"
 msgstr "onay sormaz"
 
-#: pardus_ortam_kurucu/cli.py:245
+#: pardus_ortam_kurucu/cli.py:347
 msgid "yalnızca planı yazar, kurulum başlatmaz"
 msgstr "yalnızca planı yazar, kurulum başlatmaz"
 
-#: pardus_ortam_kurucu/cli.py:248
+#: pardus_ortam_kurucu/cli.py:350
 msgid "KOD"
 msgstr "KOD"
 
-#: pardus_ortam_kurucu/cli.py:248 pardus_ortam_kurucu/arayuz/uygulama.py:33
+#: pardus_ortam_kurucu/cli.py:350 pardus_ortam_kurucu/arayuz/uygulama.py:33
 msgid "arayüz dilini zorlar (tr, en)"
 msgstr "arayüz dilini zorlar (tr, en)"
 
-#: pardus_ortam_kurucu/cli.py:253 pardus_ortam_kurucu/arayuz/uygulama.py:37
+#: pardus_ortam_kurucu/cli.py:355 pardus_ortam_kurucu/arayuz/uygulama.py:37
 msgid "yetkili yardımcı yerine benzetimi kullanır (geliştirme)"
 msgstr "yetkili yardımcı yerine benzetimi kullanır (geliştirme)"
 
-#: pardus_ortam_kurucu/cli.py:293
+#: pardus_ortam_kurucu/cli.py:406
 #, python-brace-format
 msgid "HATA: profilde böyle bir grup yok: {0}"
 msgstr "HATA: profilde böyle bir grup yok: {0}"
 
-#: pardus_ortam_kurucu/cli.py:308
+#: pardus_ortam_kurucu/cli.py:421
 msgid "Kurulum başlatılamıyor: "
 msgstr "Kurulum başlatılamıyor: "
 
-#: pardus_ortam_kurucu/cli.py:315 pardus_ortam_kurucu/arayuz/onizleme.py:280
+#: pardus_ortam_kurucu/cli.py:428 pardus_ortam_kurucu/arayuz/onizleme.py:297
 msgid "Yapılacak bir şey yok; profil bu makinede zaten uygulanmış."
 msgstr "Yapılacak bir şey yok; profil bu makinede zaten uygulanmış."
 
-#: pardus_ortam_kurucu/cli.py:319
-msgid "İptal edildi; sistemde hiçbir değişiklik yapılmadı."
-msgstr "İptal edildi; sistemde hiçbir değişiklik yapılmadı."
-
-#: pardus_ortam_kurucu/arayuz/ilerleme.py:51
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:56
 msgid "Deneme kipi sürüyor…"
 msgstr "Deneme kipi sürüyor…"
 
-#: pardus_ortam_kurucu/arayuz/ilerleme.py:51 veri/arayuz/ana_pencere.ui:333
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:56 veri/arayuz/ana_pencere.ui:344
 msgid "Kurulum sürüyor…"
 msgstr "Kurulum sürüyor…"
 
-#: pardus_ortam_kurucu/arayuz/ilerleme.py:54
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:67
+msgid "Geri alma sürüyor…"
+msgstr "Geri alma sürüyor…"
+
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:80
 msgid "Ne yapılacağı hesaplanıyor…"
 msgstr "Ne yapılacağı hesaplanıyor…"
 
-#: pardus_ortam_kurucu/arayuz/ilerleme.py:56 veri/arayuz/ana_pencere.ui:357
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:82 veri/arayuz/ana_pencere.ui:368
 msgid "Yetkilendirme bekleniyor…"
 msgstr "Yetkilendirme bekleniyor…"
 
-#: pardus_ortam_kurucu/arayuz/ilerleme.py:113
+#: pardus_ortam_kurucu/arayuz/ilerleme.py:137
 msgid "Tamamlandı."
 msgstr "Tamamlandı."
 
-#: pardus_ortam_kurucu/arayuz/ogeler.py:27
+#: pardus_ortam_kurucu/arayuz/ogeler.py:45
 msgid "bekliyor"
 msgstr "bekliyor"
 
-#: pardus_ortam_kurucu/arayuz/ogeler.py:28
+#: pardus_ortam_kurucu/arayuz/ogeler.py:46
 msgid "çalışıyor"
 msgstr "çalışıyor"
 
-#: pardus_ortam_kurucu/arayuz/ogeler.py:29
-msgid "başarılı"
-msgstr "başarılı"
-
-#: pardus_ortam_kurucu/arayuz/ogeler.py:30
+#: pardus_ortam_kurucu/arayuz/ogeler.py:48
 msgid "atlandı"
 msgstr "atlandı"
-
-#: pardus_ortam_kurucu/arayuz/ogeler.py:31
-msgid "başarısız"
-msgstr "başarısız"
 
 #: pardus_ortam_kurucu/arayuz/onizleme.py:96
 msgid "engelliyor"
@@ -320,199 +419,256 @@ msgstr "engelliyor"
 msgid "uyarı"
 msgstr "uyarı"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:107
+#: pardus_ortam_kurucu/arayuz/onizleme.py:109
 msgid "Kapalı lisanslı paketler ayrıca işaretlenir."
 msgstr "Kapalı lisanslı paketler ayrıca işaretlenir."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:126
+#: pardus_ortam_kurucu/arayuz/onizleme.py:130
 msgid "Kurulacak yeni paket yok."
 msgstr "Kurulacak yeni paket yok."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:133
+#: pardus_ortam_kurucu/arayuz/onizleme.py:137
 msgid "Bu paketler atlanacak."
 msgstr "Bu paketler atlanacak."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:142
+#: pardus_ortam_kurucu/arayuz/onizleme.py:146
 msgid "Bu paketler için gereken depo bileşeni kapalı olabilir."
 msgstr "Bu paketler için gereken depo bileşeni kapalı olabilir."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:146
+#: pardus_ortam_kurucu/arayuz/onizleme.py:152
 msgid "bulunamadı"
 msgstr "bulunamadı"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:155
+#: pardus_ortam_kurucu/arayuz/onizleme.py:164
 msgid "İsteğe bağlı paket grupları"
 msgstr "İsteğe bağlı paket grupları"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:156
+#: pardus_ortam_kurucu/arayuz/onizleme.py:165
 msgid "Gerekmiyorsa seçmeyin; seçim listeyi hemen güncelliyor."
 msgstr "Gerekmiyorsa seçmeyin; seçim listeyi hemen güncelliyor."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:190
+#: pardus_ortam_kurucu/arayuz/onizleme.py:199
 msgid "Profil bu bileşenlere ihtiyaç duyuyor; onaylarsanız açılacak."
 msgstr "Profil bu bileşenlere ihtiyaç duyuyor; onaylarsanız açılacak."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:202
+#: pardus_ortam_kurucu/arayuz/onizleme.py:211
 #, python-brace-format
 msgid "Değişecek yapılandırma dosyaları ({0})"
 msgstr "Değişecek yapılandırma dosyaları ({0})"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:203
+#: pardus_ortam_kurucu/arayuz/onizleme.py:212
 msgid "Üzerine yazılan dosyaların eski hali yedeklenir."
 msgstr "Üzerine yazılan dosyaların eski hali yedeklenir."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:209
+#: pardus_ortam_kurucu/arayuz/onizleme.py:218
 msgid "yedeklenecek"
 msgstr "yedeklenecek"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:209
+#: pardus_ortam_kurucu/arayuz/onizleme.py:218
 msgid "yeni dosya"
 msgstr "yeni dosya"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:214
+#: pardus_ortam_kurucu/arayuz/onizleme.py:226
 msgid "aynı, atlanacak"
 msgstr "aynı, atlanacak"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:223
+#: pardus_ortam_kurucu/arayuz/onizleme.py:238
 msgid "Betikler sırayla çalışır; biri hata verirse kurulum durur."
 msgstr "Betikler sırayla çalışır; biri hata verirse kurulum durur."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:227
+#: pardus_ortam_kurucu/arayuz/onizleme.py:242
 msgid "paket kurulumundan önce"
 msgstr "paket kurulumundan önce"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:229
+#: pardus_ortam_kurucu/arayuz/onizleme.py:244
 msgid "paket kurulumundan sonra"
 msgstr "paket kurulumundan sonra"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:239
+#: pardus_ortam_kurucu/arayuz/onizleme.py:256
 #, python-brace-format
 msgid "Bu profil kapalı lisanslı paket içeriyor: {0}"
 msgstr "Bu profil kapalı lisanslı paket içeriyor: {0}"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:254
+#: pardus_ortam_kurucu/arayuz/onizleme.py:271
 #, python-brace-format
 msgid "{0} paket kurulacak"
 msgid_plural "{0} paket kurulacak"
 msgstr[0] "{0} paket kurulacak"
 msgstr[1] "{0} paket kurulacak"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:259
+#: pardus_ortam_kurucu/arayuz/onizleme.py:276
 #, python-brace-format
 msgid "{0} dosya değişecek"
 msgid_plural "{0} dosya değişecek"
 msgstr[0] "{0} dosya değişecek"
 msgstr[1] "{0} dosya değişecek"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:266
+#: pardus_ortam_kurucu/arayuz/onizleme.py:283
 #, python-brace-format
 msgid "{0} betik çalışacak"
 msgid_plural "{0} betik çalışacak"
 msgstr[0] "{0} betik çalışacak"
 msgstr[1] "{0} betik çalışacak"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:275
+#: pardus_ortam_kurucu/arayuz/onizleme.py:292
 msgid "Ön koşullar sağlanmadığı için kurulum başlatılamıyor."
 msgstr "Ön koşullar sağlanmadığı için kurulum başlatılamıyor."
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:286
+#: pardus_ortam_kurucu/arayuz/onizleme.py:303
 msgid "Deneme kipinde çalıştır"
 msgstr "Deneme kipinde çalıştır"
 
-#: pardus_ortam_kurucu/arayuz/onizleme.py:286 veri/arayuz/ana_pencere.ui:301
+#: pardus_ortam_kurucu/arayuz/onizleme.py:303 veri/arayuz/ana_pencere.ui:312
 msgid "Onayla ve kur"
 msgstr "Onayla ve kur"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:43
+#: pardus_ortam_kurucu/arayuz/ozet.py:44
+msgid "Geri alma iptal edildi"
+msgstr "Geri alma iptal edildi"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:44
 msgid "Kurulum iptal edildi"
 msgstr "Kurulum iptal edildi"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:46
+#: pardus_ortam_kurucu/arayuz/ozet.py:48
+msgid "Geri alma denemesi tamamlandı; sistemde hiçbir şey değişmedi"
+msgstr "Geri alma denemesi tamamlandı; sistemde hiçbir şey değişmedi"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:52
+#, python-brace-format
+msgid "{0} profilinin değişiklikleri geri alındı"
+msgstr "{0} profilinin değişiklikleri geri alındı"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:56
+msgid "Geri alma tamamlanamadı"
+msgstr "Geri alma tamamlanamadı"
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:59
 msgid "Deneme tamamlandı; sistemde hiçbir şey değişmedi"
 msgstr "Deneme tamamlandı; sistemde hiçbir şey değişmedi"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:50
+#: pardus_ortam_kurucu/arayuz/ozet.py:63
 #, python-brace-format
 msgid "{0} hazır"
 msgstr "{0} hazır"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:54
+#: pardus_ortam_kurucu/arayuz/ozet.py:67
 msgid "Kurulum tamamlanamadı"
 msgstr "Kurulum tamamlanamadı"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:57
+#: pardus_ortam_kurucu/arayuz/ozet.py:70
 #, python-brace-format
 msgid "Başarılı: {0}"
 msgstr "Başarılı: {0}"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:58
+#: pardus_ortam_kurucu/arayuz/ozet.py:71
 #, python-brace-format
 msgid "Atlanan: {0}"
 msgstr "Atlanan: {0}"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:59
+#: pardus_ortam_kurucu/arayuz/ozet.py:72
 #, python-brace-format
 msgid "Başarısız: {0}"
 msgstr "Başarısız: {0}"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:63
+#: pardus_ortam_kurucu/arayuz/ozet.py:76
 #, python-brace-format
 msgid "Hata: {0}"
 msgstr "Hata: {0}"
 
-#: pardus_ortam_kurucu/arayuz/ozet.py:66
+#: pardus_ortam_kurucu/arayuz/ozet.py:79
+msgid "Bu kurulum menüdeki \"Geçmiş kurulumlar\" bölümünden geri alınabilir."
+msgstr "Bu kurulum menüdeki \"Geçmiş kurulumlar\" bölümünden geri alınabilir."
+
+#: pardus_ortam_kurucu/arayuz/ozet.py:83
 msgid "Yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; sistemde değişiklik yapılmadı."
 msgstr "Yetkili yardımcı kurulu olmadığı için benzetim kipinde çalışıldı; sistemde değişiklik yapılmadı."
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:79
+#: pardus_ortam_kurucu/arayuz/pencere.py:88
 msgid "Sistem dili"
 msgstr "Sistem dili"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:82
+#: pardus_ortam_kurucu/arayuz/pencere.py:91
+msgid "Geçmiş kurulumlar…"
+msgstr "Geçmiş kurulumlar…"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:92 veri/arayuz/ana_pencere.ui:155
+msgid "Profil dosyası aç…"
+msgstr "Profil dosyası aç…"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:93
 msgid "Dil"
 msgstr "Dil"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:83
+#: pardus_ortam_kurucu/arayuz/pencere.py:94
 msgid "Hakkında"
 msgstr "Hakkında"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:100 veri/arayuz/ana_pencere.ui:19
+#: pardus_ortam_kurucu/arayuz/pencere.py:117 veri/arayuz/ana_pencere.ui:19
 msgid "Kullanım alanını seçin"
 msgstr "Kullanım alanını seçin"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:101
+#: pardus_ortam_kurucu/arayuz/pencere.py:118
 msgid "Kurulumdan önce gözden geçirin"
 msgstr "Kurulumdan önce gözden geçirin"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:102
-msgid "Kurulum sürüyor"
-msgstr "Kurulum sürüyor"
+#: pardus_ortam_kurucu/arayuz/pencere.py:119
+msgid "İşlem sürüyor"
+msgstr "İşlem sürüyor"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:129
+#: pardus_ortam_kurucu/arayuz/pencere.py:146
 msgid "Kurulum başlatılamıyor"
 msgstr "Kurulum başlatılamıyor"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:158 veri/arayuz/ana_pencere.ui:18
+#: pardus_ortam_kurucu/arayuz/pencere.py:165
+msgid "Profil dosyası seçin"
+msgstr "Profil dosyası seçin"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:168
+msgid "Aç"
+msgstr "Aç"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:169 pardus_ortam_kurucu/arayuz/gecmis.py:147 veri/arayuz/ana_pencere.ui:301
+msgid "Vazgeç"
+msgstr "Vazgeç"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:172
+msgid "Profil dosyaları (*.yaml)"
+msgstr "Profil dosyaları (*.yaml)"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:184
+msgid "Profil dosyası kullanılamıyor"
+msgstr "Profil dosyası kullanılamıyor"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:192
+msgid "Kurulum sürüyor"
+msgstr "Kurulum sürüyor"
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:192
+msgid "Geçmişi görmek için işlemin bitmesini bekleyin."
+msgstr "Geçmişi görmek için işlemin bitmesini bekleyin."
+
+#: pardus_ortam_kurucu/arayuz/pencere.py:218 veri/arayuz/ana_pencere.ui:18
 msgid "Pardus Ortam Kurucu"
 msgstr "Pardus Ortam Kurucu"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:161
+#: pardus_ortam_kurucu/arayuz/pencere.py:221
 msgid "Kullanım alanına göre tek tıkla bağımlılık ve yapılandırma kurulumu."
 msgstr "Kullanım alanına göre tek tıkla bağımlılık ve yapılandırma kurulumu."
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:175
+#: pardus_ortam_kurucu/arayuz/pencere.py:235
 msgid "Dil değiştirildi"
 msgstr "Dil değiştirildi"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:176
+#: pardus_ortam_kurucu/arayuz/pencere.py:236
 msgid "Yeni dilin tüm arayüze uygulanması için uygulamayı yeniden açın."
 msgstr "Yeni dilin tüm arayüze uygulanması için uygulamayı yeniden açın."
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:188
+#: pardus_ortam_kurucu/arayuz/pencere.py:248
 msgid "Kurulum sürüyor. Pencereyi kapatmak istiyor musunuz?"
 msgstr "Kurulum sürüyor. Pencereyi kapatmak istiyor musunuz?"
 
-#: pardus_ortam_kurucu/arayuz/pencere.py:191
+#: pardus_ortam_kurucu/arayuz/pencere.py:251
 msgid "Yetkili yardımcı süreç çalışmaya devam eder; ilerlemeyi göremezsiniz."
 msgstr "Yetkili yardımcı süreç çalışmaya devam eder; ilerlemeyi göremezsiniz."
 
@@ -542,6 +698,71 @@ msgstr "kapalı lisanslı paket içerir"
 msgid "sistem dışı profil"
 msgstr "sistem dışı profil"
 
+#: pardus_ortam_kurucu/cekirdek/oturumlar.py:109
+msgid "Paketler kaldırılıyor"
+msgstr "Paketler kaldırılıyor"
+
+#: pardus_ortam_kurucu/cekirdek/oturumlar.py:118
+msgid "Dosya geri yükleniyor"
+msgstr "Dosya geri yükleniyor"
+
+#: pardus_ortam_kurucu/cekirdek/oturumlar.py:118
+msgid "Dosya siliniyor"
+msgstr "Dosya siliniyor"
+
+#: pardus_ortam_kurucu/cekirdek/oturumlar.py:127
+msgid "Depo kaynağı geri yükleniyor"
+msgstr "Depo kaynağı geri yükleniyor"
+
+#: pardus_ortam_kurucu/cekirdek/oturumlar.py:170
+#, python-brace-format
+msgid "Geçersiz oturum kimliği: {0}"
+msgstr "Geçersiz oturum kimliği: {0}"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:39
+msgid "Geçmiş kurulumlar"
+msgstr "Geçmiş kurulumlar"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:42 veri/arayuz/ana_pencere.ui:547
+msgid "Kapat"
+msgstr "Kapat"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:49
+msgid "Geri alma, oturumda kurulan paketleri kaldırır ve değişen yapılandırma dosyalarını eski hallerine döndürür. Kurulumdan sonra elle değiştirilen dosyalara dokunulmaz; betiklerin etkileri geri alınmaz."
+msgstr "Geri alma, oturumda kurulan paketleri kaldırır ve değişen yapılandırma dosyalarını eski hallerine döndürür. Kurulumdan sonra elle değiştirilen dosyalara dokunulmaz; betiklerin etkileri geri alınmaz."
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:92
+#, python-brace-format
+msgid "{0} · {1} paket, {2} dosya"
+msgstr "{0} · {1} paket, {2} dosya"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:103
+msgid "Geri al…"
+msgstr "Geri al…"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:124
+#, python-brace-format
+msgid "{0} kurulumu geri alınsın mı?"
+msgstr "{0} kurulumu geri alınsın mı?"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:129
+#, python-brace-format
+msgid "Kaldırılacak paketler ({0}): {1}"
+msgstr "Kaldırılacak paketler ({0}): {1}"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:138
+#, python-brace-format
+msgid "Betiklerin yaptığı değişiklikler geri alınmaz: {0}"
+msgstr "Betiklerin yaptığı değişiklikler geri alınmaz: {0}"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:143
+msgid "Deneme kipi (hiçbir şeyi değiştirme)"
+msgstr "Deneme kipi (hiçbir şeyi değiştirme)"
+
+#: pardus_ortam_kurucu/arayuz/gecmis.py:148
+msgid "Geri al"
+msgstr "Geri al"
+
 #: veri/arayuz/ana_pencere.ui:24
 msgid "Geri"
 msgstr "Geri"
@@ -554,34 +775,30 @@ msgstr "Menü"
 msgid "Bu bilgisayarın hangi iş için hazırlanacağını seçin. Seçtiğinizde ne yapılacağı kurulumdan önce listelenir."
 msgstr "Bu bilgisayarın hangi iş için hazırlanacağını seçin. Seçtiğinizde ne yapılacağı kurulumdan önce listelenir."
 
-#: veri/arayuz/ana_pencere.ui:155
+#: veri/arayuz/ana_pencere.ui:156
+msgid "Sistem dışı bir profil dosyasını (.yaml) önizleyin"
+msgstr "Sistem dışı bir profil dosyasını (.yaml) önizleyin"
+
+#: veri/arayuz/ana_pencere.ui:166
 msgid "Yenile"
 msgstr "Yenile"
 
-#: veri/arayuz/ana_pencere.ui:266
+#: veri/arayuz/ana_pencere.ui:277
 msgid "Deneme kipi (hiçbir şey kurulmaz)"
 msgstr "Deneme kipi (hiçbir şey kurulmaz)"
 
-#: veri/arayuz/ana_pencere.ui:267
+#: veri/arayuz/ana_pencere.ui:278
 msgid "Adımlar yürütülmez; yalnızca ne yapılacağı gösterilir."
 msgstr "Adımlar yürütülmez; yalnızca ne yapılacağı gösterilir."
 
-#: veri/arayuz/ana_pencere.ui:290
-msgid "Vazgeç"
-msgstr "Vazgeç"
-
-#: veri/arayuz/ana_pencere.ui:384
+#: veri/arayuz/ana_pencere.ui:395
 msgid "Ayrıntılı günlük"
 msgstr "Ayrıntılı günlük"
 
-#: veri/arayuz/ana_pencere.ui:516
+#: veri/arayuz/ana_pencere.ui:527
 msgid "Günlüğü aç"
 msgstr "Günlüğü aç"
 
-#: veri/arayuz/ana_pencere.ui:526
+#: veri/arayuz/ana_pencere.ui:537
 msgid "Profillere dön"
 msgstr "Profillere dön"
-
-#: veri/arayuz/ana_pencere.ui:536
-msgid "Kapat"
-msgstr "Kapat"

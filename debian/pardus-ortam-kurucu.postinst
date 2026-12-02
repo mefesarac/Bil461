@@ -4,6 +4,12 @@ set -e
 if [ "$1" = "configure" ]; then
     install -d -o root -g root -m 0755 /var/log/pardus-ortam-kurucu
     install -d -o root -g root -m 0700 /var/backups/pardus-ortam-kurucu
+    # Oturum kayıtları (geri alma için); arayüz root olmadan okuyabilsin
+    install -d -o root -g root -m 0755 /var/lib/pardus-ortam-kurucu
+    install -d -o root -g root -m 0755 /var/lib/pardus-ortam-kurucu/oturumlar
+    # Kurumun kendi profilleri (paket yapmadan); yalnızca root yazabilir
+    install -d -o root -g root -m 0755 /etc/pardus-ortam-kurucu
+    install -d -o root -g root -m 0755 /etc/pardus-ortam-kurucu/profiller
 
     if [ -d /usr/share/pardus-ortam-kurucu/profiller ]; then
         chown -R root:root /usr/share/pardus-ortam-kurucu/profiller

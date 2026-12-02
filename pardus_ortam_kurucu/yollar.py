@@ -55,20 +55,50 @@ def ceviri_dizini() -> Path:
     return Path("/usr/share/locale")
 
 
-def profil_dizinleri() -> list[Path]:
-    """Profillerin aranacağı dizinler, öncelik sırasıyla.
+#: Kurumun kendi profillerini paket yapmadan ekleyebileceği, yalnızca
+#: root'un yazabildiği dizin. Yetkili yardımcı burayı da güvenilir sayar.
+YEREL_SISTEM_PROFILLERI = Path("/etc") / UYGULAMA_ADI / "profiller"
 
-    Yetkili yardımcı yalnızca root'a ait dizinlerdeki profilleri kabul
-    edecek (G-04, güvenlik gereksinimi); kullanıcı dizini şimdilik sadece
-    geliştirme ve G-16 (ek işlev) için okunuyor.
+
+def sistem_profil_dizinleri() -> list[Path]:
+    """Yetkili yardımcının güvendiği (root'a ait) profil dizinleri."""
+    return [YEREL_SISTEM_PROFILLERI, SISTEM_VERI / "profiller"]
+
+
+def kullanici_profil_dizini() -> Path:
+    """Kullanıcının kendi profillerini koyabileceği dizin (G-16)."""
+    xdg = os.environ.get("XDG_DATA_HOME")
+    kok = Path(xdg) if xdg else Path.home() / ".local" / "share"
+    return kok / UYGULAMA_ADI / "profiller"
+
+
+def temel_arama_dizinleri() -> list[Path]:
+    """``temel:`` ile anılan profillerin arandığı dizinler (G-14).
+
+    Kullanıcı dizini bilerek yok: kullanıcı profili sistem profilini temel
+    alabilir ama sistem profilinin yerine kendi kopyasını koyamaz. Böylece
+    önizlemede görülen temel ile yetkili yardımcının okuduğu temel aynıdır.
     """
     cevre = os.environ.get("POK_PROFIL_DIZINI")
     if cevre:
         return [Path(p) for p in cevre.split(os.pathsep) if p]
-    dizinler = [SISTEM_VERI / "profiller"]
+    dizinler = sistem_profil_dizinleri()
     if _kaynaktan_mi():
         dizinler.insert(0, _KAYNAK_KOKU / "profiller")
     return dizinler
+
+
+def profil_dizinleri() -> list[Path]:
+    """Profillerin aranacağı dizinler, öncelik sırasıyla.
+
+    Aynı kimlikte iki profil varsa listede önce gelen kullanılır:
+    kaynak ağacı (geliştirme) → ``/etc`` (kurumun yerel profilleri) →
+    ``/usr/share`` (paketle gelenler) → kullanıcı dizini (G-16).
+    """
+    cevre = os.environ.get("POK_PROFIL_DIZINI")
+    if cevre:
+        return [Path(p) for p in cevre.split(os.pathsep) if p]
+    return [*temel_arama_dizinleri(), kullanici_profil_dizini()]
 
 
 def gunluk_dizini() -> Path:

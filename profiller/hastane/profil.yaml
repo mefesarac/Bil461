@@ -57,3 +57,4 @@ betikler:
     - betikler/00-depo-kontrol.sh
   sonra:
     - betikler/10-pcscd-etkinlestir.sh
+    - betikler/20-java-varsayilan.sh   # Java 8/11 seçilse de varsayılan Java 21 kalsın (G-19)

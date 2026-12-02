@@ -1,2 +1,4 @@
 var/log/pardus-ortam-kurucu
 var/backups/pardus-ortam-kurucu
+var/lib/pardus-ortam-kurucu/oturumlar
+etc/pardus-ortam-kurucu/profiller

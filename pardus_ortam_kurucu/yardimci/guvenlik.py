@@ -13,8 +13,14 @@ import stat
 from pathlib import Path
 
 from ..cekirdek.modeller import Profil
-from ..cekirdek.profil import ProfilHatasi, profil_oku
-from ..yollar import SISTEM_VERI, profil_dizinleri
+from ..cekirdek.dogrulayici import dogrula
+from ..cekirdek.profil import (
+    ProfilHatasi,
+    profil_oku,
+    profil_verisinden,
+    profilleri_birlestir,
+)
+from ..yollar import profil_dizinleri, sistem_profil_dizinleri
 
 #: Üzerine yazılmasına kesinlikle izin verilmeyen sanal / kritik kökler.
 YASAKLI_HEDEF_ONEKLERI = ("/proc", "/sys", "/dev", "/run/systemd")
@@ -118,7 +124,7 @@ def guvenilir_profil_dizinleri(kok_zorunlu: bool) -> list[Path]:
     if cevre:
         return [Path(p) for p in cevre.split(os.pathsep) if p]
     if kok_zorunlu:
-        return [SISTEM_VERI / "profiller"]
+        return sistem_profil_dizinleri()
     return profil_dizinleri()
 
 
@@ -161,8 +167,11 @@ def guvenilir_profil_yukle(
     profil_dizin = dizin_guvenli_mi(bulunan_yol.parent, kok_zorunlu=kok_zorunlu)
     dosya_guvenli_mi(bulunan_yol, profil_dizin, kok_zorunlu=kok_zorunlu)
 
+    # Temel profil (G-14) yalnızca aynı güvenilir dizinlerde aranır.
+    kok = bulunan_yol.parent.parent if bulunan_yol.name == "profil.yaml" else bulunan_yol.parent
+    arama = [kok, *[d for d in aranacak if d != kok]]
     try:
-        profil = profil_oku(bulunan_yol, kullanici_profili=False)
+        profil = profil_oku(bulunan_yol, kullanici_profili=False, arama_dizinleri=arama)
     except ProfilHatasi as hata:
         raise GuvenlikHatasi(f"Profil doğrulama hatası: {hata}") from hata
 
@@ -171,12 +180,72 @@ def guvenilir_profil_yukle(
             f"Profil kimliği uyuşmuyor: istenen '{kimlik}', dosyadaki '{profil.kimlik}'"
         )
 
-    # Profildeki tüm kaynak dosyaları, hedef yolları ve betikleri doğrula
+    _profil_yollarini_dogrula(profil, profil_dizin, kok_zorunlu)
+    return profil
+
+
+def _profil_yollarini_dogrula(profil: Profil, profil_dizin: Path, kok_zorunlu: bool) -> None:
+    """Profildeki tüm kaynak dosyaları, hedef yolları ve betikleri doğrular.
+
+    Temel profilden gelen yollar mutlaktır; bunlar yalnızca temel profilin
+    (kendisi de güvenilir olan) klasöründe durabilir.
+    """
+    izinli = [profil_dizin] + [
+        dizin_guvenli_mi(d, kok_zorunlu=kok_zorunlu) for d in profil.temel_dizinleri
+    ]
+
+    def dogrula_yol(goreli_ya_da_mutlak: str) -> None:
+        yol = profil_dizin / goreli_ya_da_mutlak  # mutlaksa olduğu gibi kalır
+        cozulmus = yol.resolve()
+        for dizin in izinli:
+            if cozulmus.is_relative_to(dizin.resolve()):
+                dosya_guvenli_mi(yol, dizin, kok_zorunlu=kok_zorunlu)
+                return
+        raise GuvenlikHatasi(
+            f"Güvenlik ihlali: '{yol}' profil dizinlerinin dışına taşıyor"
+        )
+
     for kaynak, hedef in profil.dosyalar:
-        dosya_guvenli_mi(profil_dizin / kaynak, profil_dizin, kok_zorunlu=kok_zorunlu)
+        dogrula_yol(kaynak)
         hedef_yol_guvenli_mi(Path(hedef))
 
     for betik in (*profil.betikler_once, *profil.betikler_sonra):
-        dosya_guvenli_mi(profil_dizin / betik, profil_dizin, kok_zorunlu=kok_zorunlu)
+        dogrula_yol(betik)
 
+
+def kullanici_profili_yukle(
+    veri: object,
+    kimlik: str,
+    dizinler: list[Path] | None = None,
+    kok_zorunlu: bool | None = None,
+) -> Profil:
+    """Arayüzden gönderilen sistem dışı profili doğrular (G-16).
+
+    Kullanıcının profil dosyası root olarak *açılmaz*; önizlemede onaylanan
+    içerik JSON olarak gelir ve burada baştan doğrulanır. Sistem dışı
+    profil root olarak çalışacak betik ya da sisteme yazılacak dosya
+    getiremez; yalnızca yapılandırılmış depolardan paket kurdurabilir ve
+    depo bileşeni açtırabilir. Bu, yönetici parolasıyla ``apt install``
+    çalıştırmakla aynı yetkidir. ``temel:`` verilmişse temel profil güvenilir
+    dizinden okunur; onun betik ve dosyaları kullanılabilir.
+    """
+    sonuc = dogrula(veri)
+    if not sonuc.gecerli:
+        metin = "; ".join(str(b) for b in sonuc.hatalar)
+        raise GuvenlikHatasi(f"Sistem dışı profil doğrulanamadı: {metin}")
+    assert isinstance(veri, dict)
+    if veri.get("dosyalar") or veri.get("betikler"):
+        raise GuvenlikHatasi(
+            "Sistem dışı profiller yalnızca paket ve depo bileşeni içerebilir; "
+            "betik ya da dosya içeren bir profili kullanmak için onu "
+            "/etc/pardus-ortam-kurucu/profiller/ altına (root'a ait olarak) kopyalayın"
+        )
+    if veri.get("kimlik") != kimlik:
+        raise GuvenlikHatasi(
+            f"Profil kimliği uyuşmuyor: istenen '{kimlik}', içerikteki '{veri.get('kimlik')}'"
+        )
+    profil = profil_verisinden(veri, Path("/nonexistent"), kullanici_profili=True)
+    if profil.temel:
+        temel = guvenilir_profil_yukle(profil.temel, dizinler=dizinler, kok_zorunlu=kok_zorunlu)
+        profil = profilleri_birlestir(temel, profil)
     return profil
