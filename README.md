@@ -257,7 +257,7 @@ profil listede gösterilmez, uyarı çubuğunda nedeni yazar).
 ## 7. Testler
 
 ```sh
-python3 -m pytest testler -q          # 224 test
+python3 -m pytest testler -q          # 228 test
 shellcheck profiller/*/betikler/*.sh profiller/*/dogrula.sh debian/pardus-ortam-kurucu.postinst
 python3 -m pardus_ortam_kurucu.dogrula profiller/*/profil.yaml
 ```

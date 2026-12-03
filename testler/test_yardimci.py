@@ -24,6 +24,7 @@ from pardus_ortam_kurucu.yardimci.apt_yonetici import (
     AptHatasi,
     depo_bileseni_ac,
     dpkg_kurtarma_gerekli_mi,
+    degismeyen_paket_iletisini_duzelt,
     paketleri_kur,
     status_fd_satir_coz,
 )
@@ -278,6 +279,24 @@ def test_status_fd_satir_coz():
     )
     assert status_fd_satir_coz("gecersiz satir") is None
     assert status_fd_satir_coz("bilinmeyen:pkg:10:msg") is None
+
+
+def test_degismeyen_paket_iletisi_duzeltilir():
+    """Yalnızca tetikleyicisi çalışan kurulu paket "Installed" diye gösterilmez."""
+    degismeyenler = {"libglib2.0-0t64"}
+    assert (
+        degismeyen_paket_iletisini_duzelt("Installed libglib2.0-0t64 (amd64)", degismeyenler)
+        == "Yapılandırıldı: libglib2.0-0t64"
+    )
+    # Gerçekten kurulan paket ve başka iletiler olduğu gibi kalır
+    assert (
+        degismeyen_paket_iletisini_duzelt("Installed pcscd (amd64)", degismeyenler)
+        == "Installed pcscd (amd64)"
+    )
+    assert (
+        degismeyen_paket_iletisini_duzelt("Unpacking libglib2.0-0t64", degismeyenler)
+        == "Unpacking libglib2.0-0t64"
+    )
 
 
 def test_depo_bileseni_ac_klasik_ve_idempotent(tmp_path: Path):

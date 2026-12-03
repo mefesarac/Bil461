@@ -43,8 +43,11 @@ paketler:
     etiket_barkod:
       aciklama: Numune / bileklik etiketi ve barkod araçları
       paketler: [glabels, zint, zbar-tools]
+    # x2goclient, önerdiği paket olarak openssh-server'ı da kurar; bu grup
+    # seçilince bilgisayarda SSH sunucusu (ssh servisi) çalışmaya başlar.
+    # Kullanıcı bunu önizlemede görebilsin diye açıklamada yazıyor.
     uzaktan_destek:
-      aciklama: Bilgi işlemin uzaktan destek verebilmesi için
+      aciklama: Bilgi işlemin uzaktan destek verebilmesi için (SSH sunucusu da kurulur ve açılır)
       paketler: [x2goclient, remmina]
 
 dosyalar:

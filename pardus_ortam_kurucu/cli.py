@@ -151,7 +151,8 @@ def kurulumu_yurut(plan: Plan, sahte: bool | None = None) -> int:
     return _olaylari_yaz(KurulumTakipcisi(plan), olaylari_akit(plan, sahte=sahte))
 
 
-def _olaylari_yaz(takipci: KurulumTakipcisi, olaylar) -> int:
+def _olaylari_yaz(takipci: KurulumTakipcisi, olaylar, geri_alma: bool = False) -> int:
+    son_ileti = None
     try:
         for olay in olaylar:
             onceki = takipci.etkin_adim
@@ -161,7 +162,11 @@ def _olaylari_yaz(takipci: KurulumTakipcisi, olaylar) -> int:
                 ayrinti = f": {adim.ayrinti}" if adim.ayrinti else ""
                 print(f"{_durum_isareti(AdimDurumu.CALISIYOR)} {adim.baslik}{ayrinti}")
             elif olay.tur == "ilerleme" and olay.ileti:
-                print(f"    {olay.ileti}")
+                # APT aynı iletiyi (ör. "Retrieving file 1 of 42") yalnızca
+                # yüzde değişirken art arda tekrar eder; bir kez yazılır.
+                if olay.ileti != son_ileti:
+                    print(f"    {olay.ileti}")
+                    son_ileti = olay.ileti
             elif olay.tur == "adim_bitti" and onceki is not None:
                 ileti = f" — {onceki.ileti}" if onceki.ileti else ""
                 print(f"{_durum_isareti(onceki.durum)} {onceki.baslik}{ileti}")
@@ -171,13 +176,13 @@ def _olaylari_yaz(takipci: KurulumTakipcisi, olaylar) -> int:
         print(_renk(_("HATA: ") + str(hata), "31"), file=sys.stderr)
         return 3
 
-    ozeti_yaz(takipci)
+    ozeti_yaz(takipci, geri_alma=geri_alma)
     if takipci.ozet.iptal:
         return 4
     return 0 if takipci.ozet.tamam else 1
 
 
-def ozeti_yaz(takipci: KurulumTakipcisi) -> None:
+def ozeti_yaz(takipci: KurulumTakipcisi, geri_alma: bool = False) -> None:
     ozet = takipci.ozet
     print()
     print(_baslik(_("Özet")))
@@ -202,7 +207,9 @@ def ozeti_yaz(takipci: KurulumTakipcisi) -> None:
         )
     if ozet.hata_iletisi:
         print(_renk(_("Hata: ") + ozet.hata_iletisi, "31"))
-    if ozet.oturum and ozet.tamam and not ozet.deneme and not ozet.sahte:
+    # Geri almanın özetinde tekrar "geri almak için" komutu yazılmaz
+    # (arayüzdeki özet ekranıyla aynı davranış).
+    if ozet.oturum and ozet.tamam and not ozet.deneme and not ozet.sahte and not geri_alma:
         print(_("Geri almak için: pardus-ortam-kurucu --geri-al {0}").format(ozet.oturum))
 
 
@@ -281,7 +288,9 @@ def geri_al(oturum: str, deneme: bool, evet: bool, sahte: bool | None) -> int:
     takipci = KurulumTakipcisi(plan, adimlar=kayit.geri_alma_adimlari())
     print()
     print(_baslik(_("Geri alma başlıyor…")))
-    return _olaylari_yaz(takipci, geri_alma_olaylari(kayit, deneme=deneme, sahte=sahte))
+    return _olaylari_yaz(
+        takipci, geri_alma_olaylari(kayit, deneme=deneme, sahte=sahte), geri_alma=True
+    )
 
 
 def _onay_al(plan: Plan) -> bool:

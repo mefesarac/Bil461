@@ -59,6 +59,25 @@ def status_fd_satir_coz(satir: str) -> tuple[float, str] | None:
     return yuzde, ileti
 
 
+def degismeyen_paket_iletisini_duzelt(ileti: str, degismeyenler: set[str]) -> str:
+    """Değişmeyen bir paket için APT'nin yazdığı ``Installed X`` iletisini düzeltir.
+
+    APT, yalnızca dpkg tetikleyicisi çalıştırılan (zaten kurulu, bu işlemde
+    kurulmayan ya da kaldırılmayan) paketler için de ``Installed X (mimari)``
+    yazar. Bu, kullanıcıya paket yeniden kuruluyormuş gibi görünür; bu tür
+    satırlar ``Yapılandırıldı: X`` olarak gösterilir.
+    """
+    if not ileti.startswith("Installed "):
+        return ileti
+    parcalar = ileti.split()
+    if len(parcalar) < 2:
+        return ileti
+    ad = _yalin_ad(parcalar[1])
+    if ad in degismeyenler:
+        return f"Yapılandırıldı: {ad}"
+    return ileti
+
+
 def _dosya_atomik_yaz(yol: Path, icerik: str) -> None:
     fd, gecici_ad = tempfile.mkstemp(
         prefix=f".{yol.name}.", suffix=".pok-tmp", dir=str(yol.parent)
@@ -298,8 +317,13 @@ def _apt_status_ile_calistir(
     satir_cb: Callable[[str, str], None] | None,
     zaman_asimi: float,
     islem_adi: str,
+    degismeyenler: set[str] | None = None,
 ) -> None:
-    """``APT::Status-Fd`` ile çalışan bir apt-get sürecini yürütür."""
+    """``APT::Status-Fd`` ile çalışan bir apt-get sürecini yürütür.
+
+    ``degismeyenler``: bu işlemde kurulmayacak/kaldırılmayacak paketlerin
+    yalın adları; bunlar için gelen ``Installed X`` iletileri düzeltilir.
+    """
     try:
         surec = subprocess.Popen(
             komut,
@@ -343,7 +367,10 @@ def _apt_status_ile_calistir(
                 if akis == "status":
                     cozulen = status_fd_satir_coz(temiz)
                     if cozulen and ilerleme_cb:
-                        ilerleme_cb(cozulen[0], cozulen[1])
+                        ileti = cozulen[1]
+                        if degismeyenler:
+                            ileti = degismeyen_paket_iletisini_duzelt(ileti, degismeyenler)
+                        ilerleme_cb(cozulen[0], ileti)
                 else:
                     if akis == "stderr" and temiz:
                         son_hata = temiz
@@ -394,6 +421,15 @@ def paketleri_kur(
             pass
         return "atlandi", "deneme kipi"
 
+    # Zaten kurulu paketler bu işlemde kurulmaz; yalnızca tetikleyicileri
+    # çalışabilir. Liste okunamazsa ileti düzeltmesi yapılmaz, kurulum sürer.
+    try:
+        degismeyenler: set[str] | None = {
+            _yalin_ad(a) for a in kurulu_paket_kumesi()
+        } - {_yalin_ad(p) for p in paketler}
+    except AptHatasi:
+        degismeyenler = None
+
     oku_fd, yaz_fd = os.pipe()
     komut = [
         "apt-get",
@@ -409,7 +445,8 @@ def paketleri_kur(
         *paketler,
     ]
     _apt_status_ile_calistir(
-        komut, yaz_fd, oku_fd, ilerleme_cb, satir_cb, zaman_asimi, "Paket kurulumu"
+        komut, yaz_fd, oku_fd, ilerleme_cb, satir_cb, zaman_asimi, "Paket kurulumu",
+        degismeyenler=degismeyenler,
     )
     return "basarili", ""
 
@@ -484,7 +521,8 @@ def paketleri_kaldir(
         *hedef,
     ]
     _apt_status_ile_calistir(
-        komut, yaz_fd, oku_fd, ilerleme_cb, satir_cb, zaman_asimi, "Paket kaldırma"
+        komut, yaz_fd, oku_fd, ilerleme_cb, satir_cb, zaman_asimi, "Paket kaldırma",
+        degismeyenler=hala_kurulu_yalin - beklenen,
     )
     atlanan = len(paketler) - len(hedef)
     ileti = f"{len(hedef)} paket kaldırıldı"

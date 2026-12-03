@@ -83,3 +83,36 @@ def test_dil_secenegi_ingilizceye_cevirir(capsys):
     # Türkçeye geri dön (diğer testleri etkilemesin)
     cli.main(["--dil", "tr", "--profil", "deneme", "--plan-goster"])
     assert "Kurulacak paketler" in capsys.readouterr().out
+
+
+def _ozetli_takipci():
+    from pardus_ortam_kurucu.cekirdek.modeller import Plan, Profil
+    from pardus_ortam_kurucu.cekirdek.takipci import KurulumTakipcisi
+
+    takipci = KurulumTakipcisi(Plan(profil=Profil(kimlik="deneme", ad="Deneme")))
+    takipci.ozet.oturum = "2026-12-02-100000-deneme"
+    return takipci
+
+
+def test_kurulum_ozeti_geri_alma_komutunu_yazar(capsys):
+    cli.ozeti_yaz(_ozetli_takipci())
+    assert "--geri-al 2026-12-02-100000-deneme" in capsys.readouterr().out
+
+
+def test_geri_alma_ozeti_tekrar_geri_alma_komutu_yazmaz(capsys):
+    cli.ozeti_yaz(_ozetli_takipci(), geri_alma=True)
+    assert "--geri-al" not in capsys.readouterr().out
+
+
+def test_art_arda_ayni_ilerleme_iletisi_bir_kez_yazilir(capsys):
+    from pardus_ortam_kurucu.cekirdek.olaylar import Olay
+
+    olaylar = [
+        Olay("ilerleme", {"kimlik": "paketler", "yuzde": 1.0, "ileti": "Retrieving file 1 of 2"}),
+        Olay("ilerleme", {"kimlik": "paketler", "yuzde": 2.0, "ileti": "Retrieving file 1 of 2"}),
+        Olay("ilerleme", {"kimlik": "paketler", "yuzde": 3.0, "ileti": "Retrieving file 2 of 2"}),
+    ]
+    cli._olaylari_yaz(_ozetli_takipci(), olaylar)
+    cikti = capsys.readouterr().out
+    assert cikti.count("Retrieving file 1 of 2") == 1
+    assert cikti.count("Retrieving file 2 of 2") == 1
