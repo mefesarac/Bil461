@@ -15,8 +15,8 @@ BİL 461 İşletim Sistemleri dersi projesi, sürüm 0.4.0, lisans GPL-3.0-or-la
 | Üye | Sorumluluk |
 |---|---|
 | Mahmut Tosun | Yetkili yardımcı süreç (`pkexec`), APT entegrasyonu, kilitler, günlük ve yedekleme, polkit kuralı, `.deb` paketleme |
-| Mehmet Efe Saraç | Çekirdek veri modeli ve kurulum planı, GTK arayüzü, komut satırı, olay protokolü, çeviri, oturum kaydı ve geri alma |
-| Merve Gül Yıldız | Profil biçimi ve doğrulayıcı, profil içerikleri ve betikleri, doğrulama betikleri, Pardus testleri |
+| Mehmet Efe Saraç | Çekirdek veri modeli ve kurulum planı, GTK arayüzü, komut satırı, olay protokolü, çeviri, oturum kaydı ve geri alma, testler |
+| Merve Gül Yıldız | Profil biçimi ve doğrulayıcı, profil içerikleri ve betikleri, doğrulama betikleri, Pardus sürüm ön koşulu |
 
 ---
 
@@ -61,7 +61,7 @@ sudo apt install python3-gi gir1.2-gtk-3.0 python3-yaml python3-apt polkitd psmi
 
 ```sh
 sudo apt install debhelper dh-python gettext python3-all
-cd pardus-ortam-kurucu
+cd source_code
 dpkg-buildpackage -us -uc -b
 sudo apt install ../pardus-ortam-kurucu_0.4.0_all.deb
 ```
@@ -257,7 +257,7 @@ profil listede gösterilmez, uyarı çubuğunda nedeni yazar).
 ## 7. Testler
 
 ```sh
-python3 -m pytest testler -q          # 228 test
+python3 -m pytest testler -q          # 233 test
 shellcheck profiller/*/betikler/*.sh profiller/*/dogrula.sh debian/pardus-ortam-kurucu.postinst
 python3 -m pardus_ortam_kurucu.dogrula profiller/*/profil.yaml
 ```
@@ -352,7 +352,6 @@ make -C po kontrol    # çeviri sayıları ve biçim denetimi
 * ETA uygulamaları yalnızca Pardus ETAP deposunda bulunur; normal Pardus'ta
   bu grup "depoda bulunamadı" olarak atlanır.
 * Profil içerikleri açık kaynaklara ve depo taramasına dayanır; kurumlarla
-  doğrulanmadı. Donanıma bağlı kısımlar (kart okuyucu, dokunmatik ekran)
-  gerçek donanımda sınırlı denendi.
+  doğrulanmadı. Donanıma bağlı kısımlar (kart okuyucu, dokunmatik ekran) gerçek donanımda denenmedi.
 * Dil menüsünden yapılan değişiklik Glade dizelerine uygulamanın yeniden
   açılmasıyla yansır; `--dil` ve sistem dili ilk açılışta doğru çalışır.
