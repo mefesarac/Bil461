@@ -85,7 +85,7 @@ Kaldırmak için: `sudo apt remove pardus-ortam-kurucu`.
 ### 3.2 Kaynak ağacından (kurulumsuz)
 
 ```sh
-cd pardus-ortam-kurucu
+cd source_code
 make -C po                       # çevirileri derle (bir kez)
 ./bin/pardus-ortam-kurucu        # grafik arayüz
 ```
