@@ -14,6 +14,7 @@ from pathlib import Path
 
 from ..i18n import _
 from .dosya_araclari import icerik_ayni
+from .dogrulayici import pardus_kosulu_saglaniyor_mu
 from .modeller import (
     AdimTuru,
     BetikAdimi,
@@ -209,7 +210,25 @@ def onkosullari_kontrol_et(plan: Plan) -> list[OnkosulSonucu]:
             engelleyici=False,
         )
     )
-
+    # Profil belirli bir Pardus sürümü istiyorsa çalışan sürümle karşılaştır
+    # (Aşama 1, çalışma akışı 2. adım). Uymazsa uyarır, kurulumu engellemez.
+    kosul = plan.profil.pardus
+    if kosul and pardus_mu:
+        uyuyor = pardus_kosulu_saglaniyor_mu(kosul, surum)
+        if uyuyor is not None:
+            sonuclar.append(
+                OnkosulSonucu(
+                    kimlik="pardus_surumu",
+                    baslik=_("Pardus sürümü"),
+                    gecti=uyuyor,
+                    ileti=""
+                    if uyuyor
+                    else _("Profil Pardus {0} için hazırlandı; bu sistem {1}").format(
+                        kosul, surum
+                    ),
+                    engelleyici=False,
+                )
+            )
     erisim = _depoya_erisim_var()
     sonuclar.append(
         OnkosulSonucu(
